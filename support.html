@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nappa Theme Support</title>
+<meta name="description" content="Get help with the Nappa Shopify theme: how to contact support, what to include and how fast we reply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE friendly and direct: how to reach a person, what to send, when to expect a reply
+   IDEA the care card tucked in a leather bag's box: one contact, plain promises
+   PICTURE the contact card itself, large: the email, the reply time and a copy button
+   COLOUR Nappa's own: cream ground, espresso ink, leather tan for actions
+   TYPE Montserrat 900 uppercase + Figtree, as in the documentation
+   LAYOUT laptop: contact card beside "before you write"; phone: title, card, then the lists */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#e6dbd0,#3b2e24);--tan:light-dark(#99582a,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08);--ok:light-dark(#2f6b3f,#8fd0a1);--ok-bg:light-dark(#e4f0e6,#1f3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--tan);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--tan);outline-offset:2px}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+h2{font-size:clamp(22px,2.6vw,26px);font-weight:900;margin-bottom:12px}
+p{margin:0 0 14px}
+.top{background:var(--band);color:#f3e9df}
+.top .in,.wrap,footer .in{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top .in{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.top b{font:900 22px Montserrat,sans-serif;letter-spacing:.02em}
+.top a{color:#f3e9df;text-decoration:none;font-size:15px}
+.top a:hover{text-decoration:underline}
+.top nav{margin-left:auto;display:flex;gap:18px}
+.hero{padding-block:clamp(28px,5vw,52px) 8px}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:20px 8px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.contact{background:var(--band);color:#f3e9df;border:0}
+.contact h2{color:#f3e9df}
+.mail{display:block;font:700 clamp(19px,2.4vw,24px) Figtree,sans-serif;color:#f0b98a;word-break:break-all;margin:4px 0 14px;text-decoration:none}
+.mail:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.btn{font:700 15px Figtree,sans-serif;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid #f0b98a;text-decoration:none;display:inline-flex;align-items:center}
+.btn.solid{background:#f0b98a;color:#2a1c12}
+.btn.line{background:transparent;color:#f3e9df}
+.facts{display:grid;gap:10px;margin:0;padding:16px 0 0;border-top:1px solid #5a4636}
+.facts div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.facts dt{color:#cbb8a6}
+.facts dd{margin:0;font-weight:700}
+code{font:14.5px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+ol,ul{margin:0;padding-left:22px}
+li{margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:12px 40px}
+.yes li::marker{color:var(--ok)}
+.no li::marker{color:var(--tan)}
+.note{background:var(--tan-bg);border-radius:8px;padding:10px 14px;font-size:16px;margin-top:14px}
+footer{background:var(--band);color:#f3e9df;font-size:15px}
+footer .in{padding-block:24px}
+footer a{color:#f0b98a}
+@media(max-width:760px){.grid,.two{grid-template-columns:minmax(0,1fr)}.top nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <b>NAPPA</b>
+  <nav aria-label="Site"><a href="./">Documentation</a><a href="support.html" aria-current="page">Support</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>Nappa theme support</h1>
+  <p class="lead">Stuck, or found something that doesn't look right? Email us and a person who works on Nappa will reply. Support is included with your Nappa purchase.</p>
+</div>
+
+<div class="wrap grid">
+  <section class="card contact" aria-labelledby="c">
+    <h2 id="c">Email support</h2>
+    <a class="mail" href="mailto:jeevahonesty@gmail.com?subject=Nappa%20theme%20support">jeevahonesty@gmail.com</a>
+    <div class="row">
+      <a class="btn solid" href="mailto:jeevahonesty@gmail.com?subject=Nappa%20theme%20support">Write an email</a>
+      <button class="btn line" type="button" id="copy">Copy address</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Reply time</dt><dd>Within 2 business days</dd></div>
+      <div><dt>Business days</dt><dd>Monday to Friday</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" aria-labelledby="b">
+    <h2 id="b">Before you write</h2>
+    <p>Many answers are already in the <a href="./">documentation</a>. Try its search box, or check <a href="./#help">Troubleshooting</a>.</p>
+    <p>If you still need help, include these so we can answer in one reply:</p>
+    <ol>
+      <li>Your store address, such as <code>yourstore.myshopify.com</code>.</li>
+      <li>The Nappa version, shown in <b>Online Store › Themes</b> under the theme's name.</li>
+      <li>A link to the page with the problem, and which section or setting it involves.</li>
+      <li>What you expected, what happened instead, and a screenshot.</li>
+      <li>Your store password, if the store isn't open yet.</li>
+    </ol>
+    <p class="note">Never send your Shopify admin password. If we need to look inside your admin, we'll send a collaborator request that you can approve and remove at any time.</p>
+  </section>
+</div>
+
+<div class="wrap two">
+  <section class="card" aria-labelledby="y">
+    <h2 id="y">We can help with</h2>
+    <ul class="yes">
+      <li>Setting up Nappa's sections, blocks and theme settings</li>
+      <li>Questions about features described in the documentation</li>
+      <li>Bugs and display problems in the theme</li>
+      <li>Installing theme updates</li>
+    </ul>
+  </section>
+  <section class="card" aria-labelledby="n">
+    <h2 id="n">Outside theme support</h2>
+    <ul class="no">
+      <li>Custom design or code changes to the theme</li>
+      <li>Problems caused by edited theme code</li>
+      <li>Setting up or fixing third-party apps (please contact the app's developer)</li>
+      <li>Shopify account, payments and checkout settings (please contact <a href="https://help.shopify.com/">Shopify Support</a>)</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer><div class="in">Nappa by dazzlersdezsigns · <a href="./">Documentation</a> · <a href="support.html">Support</a></div></footer>
+
+<script>
+{
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("jeevahonesty@gmail.com");b.textContent="Copied";}
+  catch(e){b.textContent="Select and copy the address above";}
+  setTimeout(()=>{b.textContent="Copy address"},2500);
+});
+}
+</script>
+</body>
+</html>
