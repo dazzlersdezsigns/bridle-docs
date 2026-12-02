@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nappa Theme Support</title>
-<meta name="description" content="Get help with the Nappa Shopify theme: how to contact support, what to include and how fast we reply.">
+<meta name="description" content="Get help with the Nappa Shopify theme: send a support request, see what to include and how fast we reply.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Figtree:wght@400;600;700&display=swap">
 <style>
-/* VOICE friendly and direct: how to reach a person, what to send, when to expect a reply
-   IDEA the care card tucked in a leather bag's box: one contact, plain promises
-   PICTURE the contact card itself, large: the email, the reply time and a copy button
+/* VOICE friendly and direct: tell us what's wrong, we'll reply in 2 business days
+   IDEA the care card tucked in a leather bag's box: one form, plain promises
+   PICTURE the support form itself, large and calm, with the reply promise beside it
    COLOUR Nappa's own: cream ground, espresso ink, leather tan for actions
    TYPE Montserrat 900 uppercase + Figtree, as in the documentation
-   LAYOUT laptop: contact card beside "before you write"; phone: title, card, then the lists */
-:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#e6dbd0,#3b2e24);--tan:light-dark(#99582a,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08);--ok:light-dark(#2f6b3f,#8fd0a1);--ok-bg:light-dark(#e4f0e6,#1f3326)}
+   LAYOUT laptop: form left, reply time and tips right; phone: title, form, then the rest */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#d9ccbf,#4a3a2e);--tan:light-dark(#99582a,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08);--ok:light-dark(#2f6b3f,#8fd0a1);--ok-bg:light-dark(#e4f0e6,#1f3326);--err:light-dark(#a3302a,#f19a88);--err-bg:light-dark(#fbe5e1,#42221c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--tan);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--tan);outline-offset:2px}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px);font-weight:900}
-h2{font-size:clamp(22px,2.6vw,26px);font-weight:900;margin-bottom:12px}
+h2{font-size:clamp(20px,2.4vw,24px);font-weight:900;margin-bottom:12px}
 p{margin:0 0 14px}
+code{font:14.5px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
 .top{background:var(--band);color:#f3e9df}
 .top .in,.wrap,footer .in{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
 .top .in{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
@@ -31,33 +32,50 @@ p{margin:0 0 14px}
 .top a{color:#f3e9df;text-decoration:none;font-size:15px}
 .top a:hover{text-decoration:underline}
 .top nav{margin-left:auto;display:flex;gap:18px}
-.hero{padding-block:clamp(28px,5vw,52px) 8px}
-.lead{font-size:19px;color:var(--soft);max-width:60ch;margin-top:14px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:20px 8px;align-items:start}
+.hero{padding-block:clamp(28px,5vw,48px) 4px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-block:20px 12px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.contact{background:var(--band);color:#f3e9df;border:0}
-.contact h2{color:#f3e9df}
-.mail{display:block;font:700 clamp(19px,2.4vw,24px) Figtree,sans-serif;color:#f0b98a;word-break:break-all;margin:4px 0 14px;text-decoration:none}
-.mail:hover{text-decoration:underline}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.btn{font:700 15px Figtree,sans-serif;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid #f0b98a;text-decoration:none;display:inline-flex;align-items:center}
-.btn.solid{background:#f0b98a;color:#2a1c12}
-.btn.line{background:transparent;color:#f3e9df}
-.facts{display:grid;gap:10px;margin:0;padding:16px 0 0;border-top:1px solid #5a4636}
+.side{display:grid;gap:20px}
+.dark{background:var(--band);color:#f3e9df;border:0}
+.dark h2{color:#f3e9df}
+.facts{display:grid;gap:10px;margin:0}
 .facts div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .facts dt{color:#cbb8a6}
 .facts dd{margin:0;font-weight:700}
-code{font:14.5px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.dark p{color:#cbb8a6;font-size:15.5px;margin:14px 0 0}
+.dark a{color:#f0b98a}
+form{display:grid;gap:16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;font:16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--tan);outline:2px solid color-mix(in srgb,var(--tan) 35%,transparent);outline-offset:0}
+.hint{font-size:14px;color:var(--soft);margin-top:5px}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.msg{font-size:14px;color:var(--err);margin-top:5px;display:none}
+.bad .msg{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft)}
+.consent input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--tan)}
+button{font:700 16px Figtree,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:13px 22px;min-height:48px;cursor:pointer;justify-self:start}
+button[disabled]{opacity:.6;cursor:progress}
+.status{border-radius:8px;padding:12px 14px;font-size:16px;display:none}
+.status.ok{display:block;background:var(--ok-bg)}
+.status.ok strong{color:var(--ok)}
+.status.err{display:block;background:var(--err-bg)}
 ol,ul{margin:0;padding-left:22px}
-li{margin-bottom:8px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:12px 40px}
+li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:8px 40px}
 .yes li::marker{color:var(--ok)}
 .no li::marker{color:var(--tan)}
-.note{background:var(--tan-bg);border-radius:8px;padding:10px 14px;font-size:16px;margin-top:14px}
+.note{background:var(--tan-bg);border-radius:8px;padding:10px 14px;font-size:15.5px;margin-top:12px}
 footer{background:var(--band);color:#f3e9df;font-size:15px}
 footer .in{padding-block:24px}
 footer a{color:#f0b98a}
-@media(max-width:760px){.grid,.two{grid-template-columns:minmax(0,1fr)}.top nav{margin-left:0}}
+@media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.top nav{margin-left:0}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.card{padding:18px 16px}button{justify-self:stretch}}
 </style>
 </head>
 <body>
@@ -69,36 +87,58 @@ footer a{color:#f0b98a}
 <main>
 <div class="wrap hero">
   <h1>Nappa theme support</h1>
-  <p class="lead">Stuck, or found something that doesn't look right? Email us and a person who works on Nappa will reply. Support is included with your Nappa purchase.</p>
+  <p class="lead">Stuck, or found something that doesn't look right? Send us a request and a person who works on Nappa will reply by email. Support is included with your Nappa purchase.</p>
 </div>
 
 <div class="wrap grid">
-  <section class="card contact" aria-labelledby="c">
-    <h2 id="c">Email support</h2>
-    <a class="mail" href="mailto:dazzlersdezsigns@gmail.com?subject=Nappa%20theme%20support">dazzlersdezsigns@gmail.com</a>
-    <div class="row">
-      <a class="btn solid" href="mailto:dazzlersdezsigns@gmail.com?subject=Nappa%20theme%20support">Write an email</a>
-      <button class="btn line" type="button" id="copy">Copy address</button>
-    </div>
-    <dl class="facts">
-      <div><dt>Reply time</dt><dd>Within 2 business days</dd></div>
-      <div><dt>Business days</dt><dd>Monday to Friday</dd></div>
-    </dl>
+  <section class="card" aria-labelledby="f">
+    <h2 id="f">Send a support request</h2>
+    <form id="form" novalidate>
+      <div class="pair">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="msg">Enter your name.</p></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="msg">Enter an email address we can reply to, like name@example.com.</p></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="store">Store address</label><input id="store" name="store" placeholder="yourstore.myshopify.com" required><p class="msg">Enter your store address.</p></div>
+        <div class="field"><label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Setting up a section or setting</option>
+            <option>Something looks broken</option>
+            <option>Installing a theme update</option>
+            <option>Question before buying</option>
+            <option>Something else</option>
+          </select><p class="msg">Choose a topic.</p></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="version">Nappa version <small>(optional)</small></label><input id="version" name="version" placeholder="1.0.0"><p class="hint">Under the theme's name in Online Store › Themes.</p></div>
+        <div class="field"><label for="page">Page with the problem <small>(optional)</small></label><input id="page" name="page" type="url" placeholder="https://yourstore.com/products/..."><p class="msg">Enter a full link starting with https://</p></div>
+      </div>
+      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" required placeholder="What you were trying to do, what you expected, and what happened instead."></textarea><p class="msg">Tell us a little about the problem (at least 20 characters).</p></div>
+      <div class="field"><label for="shot">Screenshot link <small>(optional)</small></label><input id="shot" name="screenshot" type="url" placeholder="Link to an image on Google Drive, Dropbox or similar"><p class="msg">Enter a full link starting with https://</p></div>
+      <div class="field"><label for="pw">Store password <small>(optional, only if your store isn't open yet)</small></label><input id="pw" name="store_password" autocomplete="off"><p class="hint">This is the storefront password. Never send your Shopify admin password.</p></div>
+      <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="field"><label class="consent"><input type="checkbox" id="ok" required> I agree that Nappa support may use these details to answer my request.</label><p class="msg">Please tick the box so we can reply.</p></div>
+      <button type="submit" id="send">Send request</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
   </section>
 
-  <section class="card" aria-labelledby="b">
-    <h2 id="b">Before you write</h2>
-    <p>Many answers are already in the <a href="./">documentation</a>. Try its search box, or check <a href="./#help">Troubleshooting</a>.</p>
-    <p>If you still need help, include these so we can answer in one reply:</p>
-    <ol>
-      <li>Your store address, such as <code>yourstore.myshopify.com</code>.</li>
-      <li>The Nappa version, shown in <b>Online Store › Themes</b> under the theme's name.</li>
-      <li>A link to the page with the problem, and which section or setting it involves.</li>
-      <li>What you expected, what happened instead, and a screenshot.</li>
-      <li>Your store password, if the store isn't open yet.</li>
-    </ol>
-    <p class="note">Never send your Shopify admin password. If we need to look inside your admin, we'll send a collaborator request that you can approve and remove at any time.</p>
-  </section>
+  <div class="side">
+    <section class="card dark" aria-labelledby="t">
+      <h2 id="t">When we reply</h2>
+      <dl class="facts">
+        <div><dt>Reply time</dt><dd>Within 2 business days</dd></div>
+        <div><dt>Business days</dt><dd>Monday to Friday</dd></div>
+      </dl>
+      <p>Prefer email? Write to <a href="mailto:dazzlersdezsigns@gmail.com?subject=Nappa%20theme%20support">dazzlersdezsigns@gmail.com</a>.</p>
+    </section>
+    <section class="card" aria-labelledby="b">
+      <h2 id="b">Before you write</h2>
+      <p>Many answers are already in the <a href="./">documentation</a>. Try its search box, or check <a href="./#help">Troubleshooting</a>.</p>
+      <p class="note">If we need to look inside your admin, we'll send a collaborator request that you can approve and remove at any time.</p>
+    </section>
+  </div>
 </div>
 
 <div class="wrap two">
@@ -127,11 +167,50 @@ footer a{color:#f0b98a}
 
 <script>
 {
-const b=document.getElementById("copy");
-b.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText("dazzlersdezsigns@gmail.com");b.textContent="Copied";}
-  catch(e){b.textContent="Select and copy the address above";}
-  setTimeout(()=>{b.textContent="Copy address"},2500);
+const ENDPOINT="https://formsubmit.co/ajax/dazzlersdezsigns@gmail.com";
+const form=document.getElementById("form"),send=document.getElementById("send"),status=document.getElementById("status");
+const val=id=>document.getElementById(id).value.trim();
+const isUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}};
+const rules={
+  name:()=>val("name").length>0,
+  email:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")),
+  store:()=>val("store").length>2,
+  topic:()=>val("topic")!=="",
+  page:()=>!val("page")||isUrl(val("page")),
+  message:()=>val("message").length>=20,
+  shot:()=>!val("shot")||isUrl(val("shot")),
+  ok:()=>document.getElementById("ok").checked
+};
+const check=id=>{const good=rules[id]();document.getElementById(id).closest(".field").classList.toggle("bad",!good);document.getElementById(id).setAttribute("aria-invalid",String(!good));return good};
+Object.keys(rules).forEach(id=>{const el=document.getElementById(id);el.addEventListener("blur",()=>{if(el.value||el.type==="checkbox")check(id)});el.addEventListener("input",()=>{if(el.closest(".field").classList.contains("bad"))check(id)})});
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  status.className="status";status.textContent="";
+  const bad=Object.keys(rules).filter(id=>!check(id));
+  if(bad.length){document.getElementById(bad[0]).focus();return}
+  if(val("hp"))return;
+  send.disabled=true;send.textContent="Sending…";
+  const data={
+    _subject:`Nappa support: ${val("topic")} (${val("store")})`,
+    _replyto:val("email"),_template:"table",_captcha:"false",
+    Name:val("name"),Email:val("email"),Store:val("store"),Topic:val("topic"),
+    "Nappa version":val("version")||"not given",Page:val("page")||"not given",
+    Message:val("message"),Screenshot:val("shot")||"not given",
+    "Store password":val("pw")||"not given"
+  };
+  try{
+    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.statusText);
+    form.reset();
+    status.className="status ok";
+    status.innerHTML="<strong>Thanks, your request is on its way.</strong> We'll reply to the email you gave within 2 business days.";
+    status.focus?.();
+  }catch(err){
+    status.className="status err";
+    status.textContent="Sorry, your request couldn't be sent. Please email dazzlersdezsigns@gmail.com instead, or try again in a few minutes.";
+  }finally{send.disabled=false;send.textContent="Send request"}
 });
 }
 </script>
