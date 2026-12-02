@@ -4,274 +4,657 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nappa Theme Documentation</title>
+<meta name="description" content="How to set up and customize the Nappa Shopify theme: step-by-step guides for every section, setting and feature.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Figtree:wght@400;600;700&display=swap">
 <style>
-/* VOICE everyday reference: calm, exact, written for a shop owner, not a developer
-   IDEA the care booklet that comes in a leather bag's box: stitched edge, plain steps
-   PICTURE a map of the demo home page, each section a band that links to its instructions
-   COLOUR Nappa's own: cream ground, espresso ink #332418, leather tan for links and marks
+/* VOICE friendly how-to for shop owners: one task per guide, numbered clicks, plain words
+   IDEA the care booklet in a leather bag's box: chapters down the side, steps you follow in order
+   PICTURE a real photo of each section from the demo store, above the steps that build it
+   COLOUR Nappa's own: cream ground, espresso ink, leather tan for paths, links and step numbers
    TYPE Montserrat 900 uppercase (the theme's heading face) + Figtree
-   LAYOUT laptop: intro and quick start left, home-page map right; phone: title, steps, map */
-:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#e6dbd0,#3b2e24);--tan:light-dark(#9a5f2e,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08)}
+   LAYOUT laptop: chapter list on the left, one reading column; phone: chapter links scroll across the top */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#e6dbd0,#3b2e24);--tan:light-dark(#99582a,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08);--ok:light-dark(#2f6b3f,#8fd0a1);--ok-bg:light-dark(#e4f0e6,#1f3326)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--tan);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--tan);outline-offset:2px}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}
-h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
-h3{font-size:17px;font-weight:700;margin:22px 0 6px}
-p{margin:0 0 12px;max-width:68ch}
-code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
-.bar{position:sticky;top:0;z-index:5;background:var(--band);color:#f3e9df}
-.bar .wrap{display:flex;gap:6px 18px;align-items:center;min-height:56px;overflow-x:auto}
-.bar b{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;flex:none;margin-right:8px}
-.bar a{color:#f3e9df;text-decoration:none;font-size:14.5px;white-space:nowrap;flex:none;padding:16px 0}
-.bar a:hover{text-decoration:underline}
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,5vw,56px)}
-.lead{font-size:18.5px;color:var(--soft);margin-top:14px}
-.meta{font-size:14.5px;color:var(--soft)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px Montserrat,sans-serif}
-.steps b{display:block}
-.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:3px;outline:1px dashed var(--line);outline-offset:-7px;min-height:560px}
-.map p{font-size:14px;color:var(--soft);margin:2px 4px 8px}
-.map a{flex:var(--w) 1 0;min-height:26px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:5px;text-decoration:none;color:var(--ink);background:var(--tan-bg);font-size:14px;font-weight:600;transition:transform .15s}
-.map a:nth-child(odd){background:color-mix(in srgb,var(--tan-bg) 55%,var(--card))}
-.map a.dark{background:var(--band);color:#f3e9df}
-.map a:hover{transform:translateX(4px);outline:1px solid var(--tan)}
-section.doc{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
-.find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px}
-.find input{font:16px Figtree,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:min(420px,100%)}
-.find small{color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.card h3{margin:0 0 4px}
-.card p{font-size:15px;margin:0;color:var(--soft)}
-.card .tag{display:inline-block;font-size:12.5px;color:var(--tan);margin-top:6px}
-.card:target{outline:2px solid var(--tan)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px}
+:focus-visible{outline:2px solid var(--tan);outline-offset:2px}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+h2{font-size:clamp(24px,3vw,30px);font-weight:900;margin-bottom:8px}
+h3{font-size:18px;font-weight:700;margin:0 0 8px}
+p{margin:0 0 14px}
+code{font:14.5px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+.top{background:var(--band);color:#f3e9df;position:sticky;top:0;z-index:10}
+.top .in{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw);display:flex;align-items:center;gap:20px;min-height:60px}
+.top b{font:900 22px Montserrat,sans-serif;letter-spacing:.02em}
+.top span{color:#cbb8a6;font-size:15px}
+.find{margin-left:auto;flex:0 1 300px}
+.find input{width:100%;font:16px Figtree,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid #5a4636;background:#241911;color:#f3e9df}
+.find input::placeholder{color:#b9a796}
+.page{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw);display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding:28px 0}
+.side a{display:block;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:6px;font-size:15.5px}
+.side a:hover{background:var(--tan-bg)}
+.side .grp{font-size:13px;color:var(--soft);font-weight:700;margin:16px 12px 4px}
+main{padding:32px 0 64px;max-width:800px}
+.hero{padding:12px 0 28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.lead{font-size:19px;color:var(--soft);margin:14px 0 18px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cards3 a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cards3 a:hover{border-color:var(--tan)}
+.cards3 strong{display:block;font-size:16px}
+.cards3 small{color:var(--soft);font-size:14.5px;line-height:1.45;display:block;margin-top:2px}
+.chap{padding-top:40px}
+.chap>p.intro{color:var(--soft);font-size:17.5px}
+article.g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0}
+.path{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14.5px;font-weight:600;color:var(--tan);background:var(--tan-bg);padding:4px 10px;border-radius:6px;margin:0 0 12px}
+.path i{font-style:normal;color:var(--soft);font-weight:400}
+ol.steps{list-style:none;counter-reset:n;padding:0;margin:4px 0 12px}
+ol.steps>li{counter-increment:n;position:relative;padding:0 0 12px 42px}
+ol.steps>li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--tan);color:var(--bg);display:grid;place-items:center;font:700 14px Montserrat,sans-serif}
+ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:32px;bottom:2px;width:1px;background:var(--line)}
+b.ui{font-weight:700}
+figure{margin:4px 0 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+figcaption{font-size:14px;color:var(--soft);padding:8px 12px;border-top:1px solid var(--line)}
+.tip,.warn{border-radius:8px;padding:10px 14px;margin:10px 0 4px;font-size:16px}
+.tip{background:var(--ok-bg);color:var(--ink)}
+.tip strong{color:var(--ok)}
+.warn{background:var(--tan-bg)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0 10px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--soft)}
-td:first-child{font-weight:600;white-space:nowrap}
-.note{border-left:3px solid var(--tan);background:var(--tan-bg);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-weight:600}
+th{color:var(--soft);font-weight:600}
+td:first-child{font-weight:600}
+dl.gl{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dl.gl dt,dl.gl dd{margin:0;padding:11px 8px;border-bottom:1px solid var(--line)}
+dl.gl dt{font-weight:700}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
 details p{margin:8px 0 0}
-footer{background:var(--band);color:#f3e9df;padding-block:28px;font-size:15px}
+.none{display:none;padding:20px;background:var(--card);border:1px dashed var(--line);border-radius:10px;margin-top:20px}
+footer{background:var(--band);color:#f3e9df;font-size:15px}
+footer .in{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw)}
 [hidden]{display:none!important}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.map{min-height:420px}.two{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
-@media(prefers-reduced-motion:reduce){.map a{transition:none}}
+@media(max-width:980px){.page{grid-template-columns:minmax(0,1fr);gap:0}.side{position:sticky;top:60px;z-index:5;max-height:none;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,3vw));padding:8px max(16px,3vw)}.side .grp{display:none}.side a{flex:none;font-size:14.5px;padding:6px 10px}.top span{display:none}html{scroll-padding-top:130px}}
+@media(max-width:640px){.cards3{grid-template-columns:minmax(0,1fr)}article.g{padding:18px 16px}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border-bottom:0;padding-bottom:0}.top .in{flex-wrap:wrap;padding-block:8px;gap:8px}.find{flex:1 1 100%}.side{top:104px}html{scroll-padding-top:170px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Documentation"><div class="wrap">
-  <b>NAPPA</b>
-  <a href="#start">Getting started</a><a href="#settings">Theme settings</a><a href="#sections">Sections</a><a href="#product">Product pages</a><a href="#collections">Collections and search</a><a href="#cart">Cart</a><a href="#setup">Store setup</a><a href="#help">Troubleshooting</a>
-</div></nav>
+<header class="top"><div class="in">
+  <b>NAPPA</b><span>Theme documentation · version 1.0.0</span>
+  <div class="find"><input id="q" type="search" placeholder="Search the guides, e.g. swatches" aria-label="Search the guides"></div>
+</div></header>
 
-<main>
-<div class="wrap top" id="start">
-  <div>
-    <h1>Nappa theme documentation</h1>
-    <p class="lead">Nappa is a Shopify theme for bag, luggage and leather goods brands. This guide covers every setting, section and block, and the store setup that makes them work.</p>
-    <p class="meta">Version 1.0.0 · made by dazzlersdezsigns · for Online Store 2.0</p>
-    <ol class="steps">
-      <li><span><b>Add the theme</b>In Shopify admin go to Online Store → Themes, add Nappa, then choose Customize. Publish it when you're ready.</span></li>
-      <li><span><b>Set your brand</b>Theme settings → Brand: logo, a light logo for dark backgrounds, favicon and social links.</span></li>
-      <li><span><b>Choose colours and fonts</b>Theme settings → Palettes holds the colour schemes every section uses. Type sets the four fonts and heading sizes.</span></li>
-      <li><span><b>Build your menus</b>Content → Menus. Point the header at your main menu, then add Mega menu blocks to the header for items with sub-links.</span></li>
-      <li><span><b>Fill the home page</b>Replace the demo images and text section by section. The map shows what each section on the demo home page is called.</span></li>
-    </ol>
+<div class="page">
+<nav class="side" aria-label="Chapters">
+  <div class="grp">Start here</div>
+  <a href="#welcome">Welcome</a><a href="#install">Install Nappa</a><a href="#editor">Using the theme editor</a><a href="#words">Words you'll see</a>
+  <div class="grp">Make it yours</div>
+  <a href="#brand">Logo and brand</a><a href="#colours">Colours</a><a href="#fonts">Fonts and text</a><a href="#menus">Menus and mega menu</a>
+  <div class="grp">Pages</div>
+  <a href="#home">Home page sections</a><a href="#product">Product pages</a><a href="#collection">Collections and search</a><a href="#cart">Cart</a><a href="#pages">Other pages</a>
+  <div class="grp">Grow</div>
+  <a href="#newsletter">Newsletter and popup</a><a href="#apps">Apps</a>
+  <div class="grp">Reference</div>
+  <a href="#settings">All theme settings</a><a href="#help">Troubleshooting</a>
+</nav>
+
+<main id="main">
+<section class="hero" id="welcome">
+  <h1>Set up your Nappa store</h1>
+  <p class="lead">Short, step-by-step guides for every part of the Nappa theme. Each one says where to click, what to fill in and what the result looks like. No coding needed.</p>
+  <div class="cards3">
+    <a href="#install"><strong>New to Nappa?</strong><small>Install the theme and learn the editor in 10 minutes.</small></a>
+    <a href="#home"><strong>Building the home page?</strong><small>Pictures and steps for every section.</small></a>
+    <a href="#help"><strong>Something looks wrong?</strong><small>Answers to the most common questions.</small></a>
   </div>
-  <div class="map" id="map" aria-label="Map of the demo home page"><p>The demo home page, top to bottom. Select a section to see how to set it up.</p></div>
+</section>
+<p class="none" id="none">No guide matches your search. Try a simpler word, such as “menu”, “colour” or “shipping”.</p>
+
+<section class="chap" id="install">
+  <h2>Install Nappa</h2>
+  <article class="g">
+    <h3>Add the theme to your store</h3>
+    <div class="path">Shopify admin <i>›</i> Online Store <i>›</i> Themes</div>
+    <ol class="steps">
+      <li>On Nappa's page in the Shopify Theme Store, select <b class="ui">Try theme</b> or <b class="ui">Buy theme</b>. It's added to your theme library without changing your live store.</li>
+      <li>In your admin, go to <b class="ui">Online Store › Themes</b>. Find Nappa in the theme library and select <b class="ui">Customize</b> to open the theme editor.</li>
+      <li>Make your changes: the rest of this guide shows how. Shoppers don't see anything until you publish.</li>
+      <li>When you're happy, go back to <b class="ui">Themes</b>, open the <b class="ui">…</b> menu next to Nappa and choose <b class="ui">Publish</b>.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> Nappa arrives with the demo layout but without the demo's photos and products. Sections fill in as you add your own products, collections and images.</div>
+  </article>
+</section>
+
+<section class="chap" id="editor">
+  <h2>Using the theme editor</h2>
+  <p class="intro">Everything in Nappa is changed in the theme editor. It has three parts: the list of sections on the left, a live preview in the middle, and the settings of whatever you selected.</p>
+  <article class="g">
+    <h3>Move around the editor</h3>
+    <ol class="steps">
+      <li><b class="ui">Choose a page to edit</b> with the drop-down at the top centre: Home page, Products, Collections, Pages and so on.</li>
+      <li><b class="ui">Select a section</b> in the left list, or click it in the preview, to see its settings.</li>
+      <li><b class="ui">Add a section</b> with <b class="ui">Add section</b> under the Template list. Hover over a name to preview it.</li>
+      <li><b class="ui">Reorder</b> by dragging the handle (six dots) beside a section or block. <b class="ui">Hide</b> it with the eye icon, or remove it from its <b class="ui">…</b> menu.</li>
+      <li><b class="ui">Check phones</b> with the mobile icon at the top right, then select <b class="ui">Save</b>.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> Theme settings, which change the whole store (colours, fonts, buttons), are behind the <b class="ui">Theme settings</b> icon in the narrow bar on the far left.</div>
+  </article>
+</section>
+
+<section class="chap" id="words">
+  <h2>Words you'll see</h2>
+  <article class="g">
+    <dl class="gl">
+      <dt>Section</dt><dd>A full-width band of a page, such as the slideshow or the footer. You add, reorder and hide sections.</dd>
+      <dt>Block</dt><dd>A piece inside a section, such as one slide, one question or one product hotspot. Most sections let you add, reorder and remove blocks.</dd>
+      <dt>Theme settings</dt><dd>Store-wide choices: colours, fonts, buttons, product cards and cart.</dd>
+      <dt>Colour scheme</dt><dd>A named set of colours (background, text, buttons). Each section picks one, so the whole store stays consistent.</dd>
+      <dt>Template</dt><dd>The layout used for a kind of page. A product or page can be given a different template in the admin, under <b class="ui">Theme template</b>.</dd>
+      <dt>Metafield</dt><dd>An extra field you add to products in <b class="ui">Settings › Custom data</b>, such as capacity in litres.</dd>
+      <dt>Dynamic source</dt><dd>The small database icon beside a setting. Use it to fill the setting from a metafield, so each product shows its own value.</dd>
+    </dl>
+  </article>
+</section>
+
+<section class="chap" id="brand">
+  <h2>Logo and brand</h2>
+  <article class="g">
+    <h3>Add your logo, favicon and social links</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Brand</div>
+    <ol class="steps">
+      <li>Upload your <b class="ui">Logo</b>. A PNG or SVG with a transparent background works best.</li>
+      <li>Upload a <b class="ui">Logo for dark backgrounds</b>, usually a white version. It's used on the transparent header over the slideshow and on dark footers.</li>
+      <li>Adjust <b class="ui">Logo width</b> until it looks right in the preview.</li>
+      <li>Upload a square <b class="ui">Favicon</b> (32 × 32 px or larger): the small icon in the browser tab.</li>
+      <li>Paste the full addresses of your social pages, such as <code>https://instagram.com/yourbrand</code>. Empty ones are hidden.</li>
+    </ol>
+  </article>
+</section>
+
+<section class="chap" id="colours">
+  <h2>Colours</h2>
+  <article class="g">
+    <h3>Change your store's colours</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Palettes</div>
+    <p>Nappa uses six colour schemes. Edit a scheme once and every section that uses it changes too.</p>
+    <ol class="steps">
+      <li>Open <b class="ui">Palettes</b> and select a scheme. Its preview shows the background, text and buttons together.</li>
+      <li>Set <b class="ui">Background</b>, <b class="ui">Text</b>, <b class="ui">Secondary text</b> and <b class="ui">Borders</b>.</li>
+      <li>Set the button colours: <b class="ui">Solid button background</b> and <b class="ui">label</b>, their hover colours, and <b class="ui">Outline button and links</b>.</li>
+      <li>To change the colours of one section only, select that section and pick a different scheme under <b class="ui">Color scheme</b>.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> keep text and background in strong contrast (dark on light or light on dark) so everyone can read your store.</div>
+  </article>
+</section>
+
+<section class="chap" id="fonts">
+  <h2>Fonts and text</h2>
+  <article class="g">
+    <h3>Choose fonts and heading sizes</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Type</div>
+    <ol class="steps">
+      <li>Under <b class="ui">Fonts</b>, choose the <b class="ui">Body</b>, <b class="ui">Subheading</b>, <b class="ui">Heading</b> and <b class="ui">Accent</b> fonts. All come from Shopify's free font library.</li>
+      <li>Turn <b class="ui">Uppercase headings</b> on or off.</li>
+      <li>Under <b class="ui">Heading 1</b> to <b class="ui">Heading 5</b>, set each size, line height and letter spacing.</li>
+      <li>If headings look too big on phones, set <b class="ui">Phone heading size</b> to <b class="ui">Compact</b>.</li>
+    </ol>
+    <div class="tip"><strong>Accent words:</strong> in any heading, put stars around a word, like <code>Carry *comfort*</code>, to style it with the <b class="ui">Accent words</b> setting: accent font, outline or highlight.</div>
+  </article>
+</section>
+
+<section class="chap" id="menus">
+  <h2>Menus and mega menu</h2>
+  <article class="g">
+    <h3>Build your main menu</h3>
+    <div class="path">Shopify admin <i>›</i> Content <i>›</i> Menus</div>
+    <ol class="steps">
+      <li>Open <b class="ui">Main menu</b> (in some admins it's under <b class="ui">Online Store › Navigation</b>).</li>
+      <li>Add your top-level items, such as Shop bags, Accessories and About us.</li>
+      <li>To give an item a drop-down, drag other items under it so they're indented. Those become its sub-links.</li>
+      <li>In the theme editor, select the <b class="ui">Header</b> section and make sure <b class="ui">Menu</b> is set to Main menu.</li>
+    </ol>
+  </article>
+  <article class="g">
+    <h3>Turn a drop-down into a mega menu</h3>
+    <div class="path">Theme editor <i>›</i> Header <i>›</i> Add block <i>›</i> Mega menu</div>
+    <ol class="steps">
+      <li>Add a <b class="ui">Mega menu</b> block to the Header section.</li>
+      <li>In <b class="ui">Menu item</b>, type the title of the top-level item exactly as it appears in your menu, for example <code>Shop bags</code>.</li>
+      <li>Choose how sub-links show: <b class="ui">Image cards</b> (each with its collection image) or <b class="ui">Columns</b> (lists of links).</li>
+      <li>Optionally fill <b class="ui">Promo 1</b> and <b class="ui">Promo 2</b> with an image, a collection or a blog post, and a button.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> add one Mega menu block for each top-level item that should open a mega menu. Items without a block keep a simple drop-down.</div>
+  </article>
+</section>
+
+<section class="chap" id="home">
+  <h2>Home page sections</h2>
+  <p class="intro">These are the sections on the Nappa demo home page, in order. Each guide shows the section as it looks on the demo store, then how to set it up. You can use any of them on other pages too.</p>
+
+  <article class="g" id="g-slideshow">
+    <h3>Slideshow</h3>
+    <figure><img src="img/slideshow.jpg" width="960" height="646" loading="lazy" alt="Slideshow with a man carrying a leather briefcase, a heading, two buttons and three named slide tabs"><figcaption>Large slides with text, buttons and named tabs.</figcaption></figure>
+    <ol class="steps">
+      <li>Select <b class="ui">Slideshow</b>. Choose the <b class="ui">Desktop height</b> and <b class="ui">Mobile height</b>, the transition (fade or slide), and whether slides <b class="ui">Auto-rotate</b>.</li>
+      <li>Select a <b class="ui">Slide</b> block. Upload an <b class="ui">Image</b> (2000 px wide or more) and, if you like, a separate portrait <b class="ui">Mobile image</b>.</li>
+      <li>Raise <b class="ui">Image overlay opacity</b> if the text is hard to read on the photo.</li>
+      <li>Give the slide a short <b class="ui">Tab label</b>, such as “Weekend travel”, for the tabs under the slideshow.</li>
+      <li>Open the slide's <b class="ui">Text</b> and <b class="ui">Buttons</b> blocks to write the subheading, heading, text and button links.</li>
+      <li>Add more slides with <b class="ui">Add slide</b>.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> to make the header sit on top of the first slide, turn on <b class="ui">Transparent header on home page</b> in the Header section.</div>
+  </article>
+
+  <article class="g" id="g-collection-hover-list">
+    <h3>Collection hover list</h3>
+    <figure><img src="img/collection-hover-list.jpg" width="960" height="574" loading="lazy" alt="Collection names in large letters, with photos beside the highlighted name"><figcaption>Big collection names; pointing at one shows its photos.</figcaption></figure>
+    <ol class="steps">
+      <li>Add a <b class="ui">Collection</b> block for each collection to list.</li>
+      <li>Choose the <b class="ui">Collection</b>. The title and image come from it; fill <b class="ui">Title</b> or <b class="ui">Image</b> only to change them.</li>
+      <li>Add a <b class="ui">Second image</b> to show two photos when the name is highlighted.</li>
+      <li>Turn on <b class="ui">Show product count</b> in the section to show the small number beside each name.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-featured-collection-tabs">
+    <h3>Featured collection tabs</h3>
+    <figure><img src="img/featured-collection-tabs.jpg" width="960" height="722" loading="lazy" alt="Row of product cards with collection tabs above them"><figcaption>Products from several collections, one tab each.</figcaption></figure>
+    <ol class="steps">
+      <li>Add a <b class="ui">Tab</b> block for each collection and choose the <b class="ui">Collection</b>.</li>
+      <li>Optionally give the tab a shorter <b class="ui">Tab label</b>.</li>
+      <li>In the section, set <b class="ui">Products per tab</b>, <b class="ui">Columns on desktop</b> and <b class="ui">Columns on mobile</b>.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-featured-product">
+    <h3>Featured product</h3>
+    <figure><img src="img/featured-product.jpg" width="960" height="796" loading="lazy" alt="One product shown large with its photos, price, colour choices and add to cart button"><figcaption>Sell one product straight from the home page.</figcaption></figure>
+    <ol class="steps">
+      <li>Choose the <b class="ui">Product</b> in the section settings, and add a <b class="ui">Lifestyle image</b> if you have one.</li>
+      <li>Add, remove or reorder its blocks: they're the same as on the product page (price, variant picker, buy buttons and more). See <a href="#product">Product pages</a>.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-scrolling-text">
+    <h3>Scrolling text</h3>
+    <figure><img src="img/scrolling-text.jpg" width="960" height="364" loading="lazy" alt="Large words moving across the page in a line"><figcaption>A line of words that moves across the page.</figcaption></figure>
+    <ol class="steps">
+      <li>Add a <b class="ui">Text</b> block for each phrase.</li>
+      <li>Set the <b class="ui">Scroll direction</b> and <b class="ui">Scroll duration</b> (a higher number is slower).</li>
+      <li>Fill in <b class="ui">Accessible name</b>: a short description read to people using screen readers.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-testimonials">
+    <h3>Testimonials</h3>
+    <figure><img src="img/testimonials.jpg" width="960" height="626" loading="lazy" alt="Customer quotes with names"><figcaption>What your customers say.</figcaption></figure>
+    <ol class="steps">
+      <li>Add a <b class="ui">Testimonial</b> block for each quote.</li>
+      <li>Fill in the <b class="ui">Quote</b>, <b class="ui">Name</b> and <b class="ui">Role or location</b>, and add a <b class="ui">Photo</b> if you have one.</li>
+    </ol>
+    <div class="warn">Use only real quotes from real customers, with their permission.</div>
+  </article>
+
+  <article class="g" id="g-hanging-showcase">
+    <h3>Hanging showcase</h3>
+    <figure><img src="img/hanging-showcase.jpg" width="960" height="808" loading="lazy" alt="Six handbags hanging on strings from a metal rail, each with its name and price"><figcaption>Bags hang from a rail and sway gently as shoppers scroll.</figcaption></figure>
+    <ol class="steps">
+      <li>Choose a <b class="ui">Collection</b> and how many <b class="ui">Products to show</b>. Or add <b class="ui">Hanging item</b> blocks to pick products one by one.</li>
+      <li>For the best look, give each item a cut-out photo on a transparent background (PNG) in the block's <b class="ui">Image</b>. Without one, the product's own photo is used.</li>
+      <li>Change each item's <b class="ui">Cord length</b> so the bags hang at different heights.</li>
+      <li>Set <b class="ui">Swing strength</b>, <b class="ui">Item movement</b> and <b class="ui">Slide speed per second</b>. Turn on <b class="ui">Let shoppers drag and swipe the items</b> if you like.</li>
+      <li>Pick the <b class="ui">Rail and hooks</b> and <b class="ui">Strings</b> style.</li>
+    </ol>
+    <div class="tip"><strong>Good to know:</strong> shoppers whose device asks for less motion see the bags still.</div>
+  </article>
+
+  <article class="g" id="g-shop-the-look">
+    <h3>Shop the look</h3>
+    <figure><img src="img/shop-the-look.jpg" width="960" height="760" loading="lazy" alt="Photo of a man with three bags; white dots on each bag and the matching products listed beside the photo"><figcaption>Dots on a photo link to the products in it.</figcaption></figure>
+    <ol class="steps">
+      <li>Upload the photo in <b class="ui">Image</b>.</li>
+      <li>Add a <b class="ui">Product hotspot</b> block for each product in the photo and choose the <b class="ui">Product</b>.</li>
+      <li>Move the dot with <b class="ui">Horizontal position</b> (left to right) and <b class="ui">Vertical position</b> (top to bottom), watching the preview until it sits on the product.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> start both positions at 50% (the centre of the photo), then adjust in small steps.</div>
+  </article>
+
+  <article class="g" id="g-countdown-banner">
+    <h3>Countdown banner</h3>
+    <figure><img src="img/countdown-banner.jpg" width="960" height="489" loading="lazy" alt="Sale banner with a heading and a countdown of days, hours, minutes and seconds"><figcaption>A live countdown to the end of a sale.</figcaption></figure>
+    <ol class="steps">
+      <li>Enter the <b class="ui">End date</b> as year-month-day, such as <code>2026-12-31</code>, and the <b class="ui">End time</b> on the 24-hour clock, such as <code>23:59</code>. Your store's time zone is used.</li>
+      <li>Under <b class="ui">When the countdown ends</b>, choose <b class="ui">Hide section</b> or <b class="ui">Show a message</b>, and write the <b class="ui">Message</b> if you show one.</li>
+      <li>Add a <b class="ui">Background image</b> and set the overlay so the text stays readable.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-shoppable-videos">
+    <h3>Shoppable videos</h3>
+    <figure><img src="img/shoppable-videos.jpg" width="960" height="580" loading="lazy" alt="Row of tall video cards, each with a product name and price"><figcaption>Short videos, each linked to a product.</figcaption></figure>
+    <ol class="steps">
+      <li>Add a <b class="ui">Video</b> block for each clip.</li>
+      <li>Upload the <b class="ui">Video</b>. Short, upright clips (9:16) work best: they play muted and loop while on screen.</li>
+      <li>Choose the <b class="ui">Product</b> shoppers can buy from the card.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-before-after">
+    <h3>Before and after</h3>
+    <figure><img src="img/before-after.jpg" width="960" height="485" loading="lazy" alt="Leather tote split down the middle: light new leather on the left, darker aged leather on the right, with a slider handle"><figcaption>Drag the handle to compare two photos.</figcaption></figure>
+    <ol class="steps">
+      <li>Upload the <b class="ui">Before image</b> and <b class="ui">After image</b>. Use two photos of the same size, taken from the same angle.</li>
+      <li>Write the <b class="ui">Before label</b> and <b class="ui">After label</b>, such as “Day one” and “Year three”.</li>
+      <li>Open the <b class="ui">Section heading</b> block to write the subheading, heading, text and button beside the photos.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-blog-posts">
+    <h3>Blog posts</h3>
+    <figure><img src="img/blog-posts.jpg" width="960" height="626" loading="lazy" alt="Three blog article cards with photos and titles"><figcaption>Your latest articles.</figcaption></figure>
+    <ol class="steps">
+      <li>Choose the <b class="ui">Blog</b> and the <b class="ui">Number of posts</b>.</li>
+      <li>Write articles in <b class="ui">Content › Blog posts</b> (or <b class="ui">Online Store › Blog posts</b>). Give each a featured image so its card has a photo.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-newsletter-section">
+    <h3>Newsletter</h3>
+    <figure><img src="img/newsletter.jpg" width="960" height="468" loading="lazy" alt="Heading Get 10% off your first order with an email field and Subscribe button"><figcaption>An email signup band.</figcaption></figure>
+    <ol class="steps">
+      <li>Open the <b class="ui">Section heading</b> block to write the heading and text, and set the <b class="ui">Button label</b>.</li>
+      <li>Signups appear in <b class="ui">Customers</b> in your admin, marked as subscribed to email marketing.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-footer">
+    <h3>Footer</h3>
+    <figure><img src="img/footer.jpg" width="960" height="464" loading="lazy" alt="Dark footer with four columns of links, a signup field, social icons, logo and payment icons"><figcaption>Links, signup, social icons and payment icons.</figcaption></figure>
+    <ol class="steps">
+      <li>Add <b class="ui">Menu</b> blocks and choose a menu for each column (create menus in <b class="ui">Content › Menus</b>).</li>
+      <li>Add <b class="ui">Text</b>, <b class="ui">Newsletter</b> and <b class="ui">Social media icons</b> blocks as needed.</li>
+      <li>In the section, choose to show the logo, payment icons, policy links and country or language selectors.</li>
+    </ol>
+  </article>
+
+  <article class="g" id="g-more-sections">
+    <h3>More sections you can add</h3>
+    <p>Find these under <b class="ui">Add section</b>. Each works like the ones above: pick content in the section, then add blocks.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+      <tbody id="moreRows"></tbody>
+    </table></div>
+  </article>
+</section>
+
+<section class="chap" id="product">
+  <h2>Product pages</h2>
+  <article class="g">
+    <h3>Arrange the product page</h3>
+    <div class="path">Theme editor <i>›</i> top drop-down: Products <i>›</i> Default product</div>
+    <figure><img src="img/product-page.jpg" width="960" height="660" loading="lazy" alt="Product page with a grid of photos, the product name, price, colour swatches, stock status and a sticky add to cart bar"><figcaption>Photos on the left; product details and buying options on the right.</figcaption></figure>
+    <ol class="steps">
+      <li>Select the <b class="ui">Product</b> section. Choose the <b class="ui">Desktop layout</b> of the photos, and whether shoppers can <b class="ui">Open images in full screen on click</b>.</li>
+      <li>Turn on <b class="ui">Sticky add to cart bar</b> to show a buy bar once shoppers scroll past the main button.</li>
+      <li>Drag the blocks on the right into the order you want. Add blocks with <b class="ui">Add block</b>; the table below says what each one does.</li>
+    </ol>
+    <div class="scroll"><table>
+      <thead><tr><th>Block</th><th>What it shows</th></tr></thead>
+      <tbody id="blockRows"></tbody>
+    </table></div>
+  </article>
+
+  <article class="g" id="g-swatches">
+    <h3>Show colour swatches</h3>
+    <div class="path">Shopify admin <i>›</i> Products <i>›</i> your product</div>
+    <ol class="steps">
+      <li>Open the product and edit its <b class="ui">Color</b> option.</li>
+      <li>For each colour, choose a swatch: a colour or a small image (good for patterns and leathers). You can also set swatches once for all products in <b class="ui">Settings › Metafields and metaobjects › Color</b>.</li>
+      <li>In the theme editor, check that <b class="ui">Show swatches for color options</b> is on in the <b class="ui">Variant picker</b> block, and that <b class="ui">Show color swatches</b> is on in <b class="ui">Theme settings › Product tiles</b> for collection pages.</li>
+    </ol>
+    <div class="tip"><strong>Good to know:</strong> without a swatch, Nappa shows the photo of that colour's variant. Product cards show up to five swatches and a “+3”-style link for the rest. On phones, cards hide swatches to keep photos clear.</div>
+  </article>
+
+  <article class="g" id="g-size-guide">
+    <h3>Add a size guide</h3>
+    <ol class="steps">
+      <li>In <b class="ui">Online Store › Pages</b>, create a page called “Size guide” with your sizes or measurements.</li>
+      <li>In the theme editor, open the product page and select the <b class="ui">Variant picker</b> block.</li>
+      <li>Choose the page in <b class="ui">Size guide page</b>. Under <b class="ui">Size option names</b>, list the option names that get the link, such as <code>Size, Taille</code>.</li>
+    </ol>
+    <p>Shoppers see a size guide link beside the size option; it opens the page in a pop-up.</p>
+  </article>
+
+  <article class="g" id="g-fit">
+    <h3>Show what fits in a bag (“Will it fit?”)</h3>
+    <ol class="steps">
+      <li>Go to <b class="ui">Settings › Custom data › Products</b> and add a definition called “Capacity” with the type <b class="ui">Decimal</b>.</li>
+      <li>On each bag in <b class="ui">Products</b>, fill in its capacity in litres, for example <code>18</code>.</li>
+      <li>In the theme editor, add the <b class="ui">Will it fit?</b> block to the product page. Beside <b class="ui">Capacity in litres</b>, select the dynamic source icon and choose your Capacity metafield.</li>
+      <li>In <b class="ui">Items</b>, list things shoppers carry, one per line as <code>name | litres</code>, for example <code>13-inch laptop | 4</code>.</li>
+    </ol>
+    <div class="tip"><strong>Good to know:</strong> products without a capacity don't show the block.</div>
+  </article>
+
+  <article class="g" id="g-delivery">
+    <h3>Show a delivery estimate</h3>
+    <ol class="steps">
+      <li>Add the <b class="ui">Delivery estimate</b> block to the product page.</li>
+      <li>Set <b class="ui">Fastest delivery</b> and <b class="ui">Slowest delivery</b> in days, and whether to <b class="ui">Count business days only</b>.</li>
+      <li>Optionally turn on <b class="ui">Show order-by countdown</b> and set the <b class="ui">Same-day dispatch cut-off</b> hour.</li>
+    </ol>
+    <div class="tip"><strong>Good to know:</strong> dates are worked out in each shopper's browser from today's date. Match the days to your real shipping times.</div>
+  </article>
+
+  <article class="g" id="g-templates">
+    <h3>Use a different layout for some products</h3>
+    <ol class="steps">
+      <li>Open the product in your admin. Under <b class="ui">Theme template</b>, choose one of Nappa's layouts: <code>featured-grid</code>, <code>gallery-medium</code>, <code>gallery-small</code>, <code>stacked</code>, <code>thumbnails</code>, <code>thumbnails-side</code> or <code>thumbnails-side-right</code>.</li>
+      <li>Save. To change that layout, pick it from the top drop-down in the theme editor.</li>
+    </ol>
+    <div class="warn">Don't assign <code>quick-view</code> to a product. It's the layout of the quick view pop-up on product cards; edit it there to change quick view.</div>
+  </article>
+
+  <article class="g" id="g-reviews">
+    <h3>Show rating stars</h3>
+    <ol class="steps">
+      <li>Install a reviews app that saves ratings to Shopify's standard review fields, such as Judge.me.</li>
+      <li>Add the <b class="ui">Rating stars</b> block to the product page, and turn on <b class="ui">Show rating stars</b> in <b class="ui">Theme settings › Product tiles</b>.</li>
+    </ol>
+  </article>
+</section>
+
+<section class="chap" id="collection">
+  <h2>Collections and search</h2>
+  <article class="g" id="g-filters">
+    <h3>Add filters</h3>
+    <ol class="steps">
+      <li>Install Shopify's free <b class="ui">Search &amp; Discovery</b> app.</li>
+      <li>In the app, open <b class="ui">Filters</b> and add the ones you want: availability, price, colour, product type and more.</li>
+      <li>Check that <b class="ui">Enable filtering</b> and <b class="ui">Enable sorting</b> are on in the Collection section.</li>
+    </ol>
+  </article>
+  <article class="g" id="g-paging">
+    <h3>Choose page numbers, Load more or infinite scroll</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Pagination</div>
+    <ol class="steps">
+      <li>Set <b class="ui">Page navigation</b> to <b class="ui">Page numbers</b>, <b class="ui">Load more button</b> or <b class="ui">Infinite scroll</b>.</li>
+      <li>It applies to collection, blog and search pages. Set <b class="ui">Products per page</b> in the Collection section.</li>
+    </ol>
+  </article>
+  <article class="g" id="g-cards">
+    <h3>Style the product cards</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Product tiles</div>
+    <p>Choose the image shape, a second photo on hover, colour swatches, a summary such as “8 colour options”, rating stars, quick add and quick view buttons, and sale or sold out badges. These settings change every product card in the store.</p>
+  </article>
+  <article class="g" id="g-promo">
+    <h3>Add a promo tile between products</h3>
+    <p>Open a collection page in the theme editor, add a <b class="ui">Promo card</b> block to the Collection section, and give it an image, text and link. It sits among the products like a card.</p>
+  </article>
+</section>
+
+<section class="chap" id="cart">
+  <h2>Cart</h2>
+  <article class="g" id="g-cart">
+    <h3>Set up the cart drawer</h3>
+    <div class="path">Theme editor <i>›</i> Theme settings <i>›</i> Cart and money</div>
+    <ol class="steps">
+      <li>Turn on <b class="ui">Enable cart drawer</b> so the cart slides in from the side instead of opening a new page.</li>
+      <li>Choose what the drawer shows: order note, shipping estimate and recommended products.</li>
+      <li>Turn on <b class="ui">Show free shipping progress bar</b> and enter your <b class="ui">Free shipping threshold</b>.</li>
+    </ol>
+    <div class="warn">The bar doesn't read your shipping rates. Enter the same amount as the free shipping rate you set in <b class="ui">Settings › Shipping and delivery</b>.</div>
+  </article>
+  <article class="g" id="g-gift">
+    <h3>Let shoppers add a gift message</h3>
+    <p>Add the <b class="ui">Gift message</b> block to the product page. Set its heading and maximum length. The message is saved with the order so you can print it.</p>
+  </article>
+</section>
+
+<section class="chap" id="pages">
+  <h2>Other pages</h2>
+  <article class="g" id="g-page-templates">
+    <h3>Use Nappa's ready-made pages</h3>
+    <div class="path">Shopify admin <i>›</i> Online Store <i>›</i> Pages <i>›</i> Add page</div>
+    <ol class="steps">
+      <li>Create the page and give it a title, such as “About us”.</li>
+      <li>Under <b class="ui">Theme template</b>, choose the matching layout: <code>about-us</code>, <code>contact</code>, <code>faq</code>, <code>find-your-bag</code>, <code>policy</code>, <code>returns</code> or <code>shipping</code>.</li>
+      <li>Save, then open the page in the theme editor to change its sections.</li>
+      <li>Add the page to a menu so shoppers can find it.</li>
+    </ol>
+    <div class="tip"><strong>Find your bag:</strong> this page has the <b class="ui">Bag size finder</b>. Shoppers tick what they carry and see which bag fits. Add <b class="ui">Item</b> blocks for things they carry and <b class="ui">Bag</b> blocks for your bags.</div>
+  </article>
+  <article class="g" id="g-contact">
+    <h3>Contact form</h3>
+    <p>Messages from the contact form go to your store's contact email, set in <b class="ui">Settings › Store details</b>. Add <b class="ui">Topic</b> blocks to let shoppers choose what they're writing about.</p>
+  </article>
+</section>
+
+<section class="chap" id="newsletter">
+  <h2>Newsletter and popup</h2>
+  <article class="g" id="g-popup">
+    <h3>Set up the newsletter popup</h3>
+    <div class="path">Theme editor <i>›</i> Overlays <i>›</i> Newsletter popup</div>
+    <ol class="steps">
+      <li>Turn on <b class="ui">Show popup</b>. Add an image, heading, text and button label.</li>
+      <li>Choose when it opens: after a <b class="ui">Delay</b> in seconds, after shoppers scroll down the page (<b class="ui">Scroll depth</b>), or when they're about to leave.</li>
+      <li>Set <b class="ui">Show again after</b> in days. Someone who subscribes never sees it again.</li>
+      <li>To reward signups, create a code in <b class="ui">Discounts</b> first, then enter it in <b class="ui">Discount code</b>. Shoppers see it with a copy button after they subscribe.</li>
+    </ol>
+    <div class="tip"><strong>Tip:</strong> opening on scroll interrupts shoppers less than a timer, because it waits until they're reading.</div>
+  </article>
+</section>
+
+<section class="chap" id="apps">
+  <h2>Apps</h2>
+  <article class="g" id="g-apps">
+    <h3>Add an app to a page</h3>
+    <ol class="steps">
+      <li>Install the app from the Shopify App Store.</li>
+      <li>In the theme editor, select <b class="ui">Add block</b> in the Product, Featured product, Cart, Rich text or Freeform section, or select <b class="ui">Add section › Apps</b>. Your app's blocks are listed there.</li>
+      <li>Some apps instead switch themselves on under <b class="ui">Theme settings › App embeds</b>.</li>
+    </ol>
+  </article>
+</section>
+
+<section class="chap" id="settings">
+  <h2>All theme settings</h2>
+  <p class="intro">Find these behind the Theme settings icon on the far left of the editor. They change the whole store.</p>
+  <article class="g">
+    <div class="scroll"><table>
+      <thead><tr><th>Group</th><th>What you can change</th></tr></thead>
+      <tbody id="settingsRows"></tbody>
+    </table></div>
+  </article>
+</section>
+
+<section class="chap" id="help">
+  <h2>Troubleshooting</h2>
+  <article class="g" id="faq"></article>
+</section>
+</main>
 </div>
 
-<section class="doc" id="settings"><div class="wrap">
-  <h2>Theme settings</h2>
-  <p>Open the theme editor and select the gear icon. These settings apply to the whole store.</p>
-  <div class="scroll"><table><thead><tr><th>Group</th><th>What it controls</th></tr></thead><tbody id="settingsRows"></tbody></table></div>
-</div></section>
-
-<section class="doc" id="sections"><div class="wrap">
-  <h2>Sections</h2>
-  <p>Add sections with Add section in the theme editor. Most take blocks, and those that say so also take app blocks.</p>
-  <div class="find"><input id="q" type="search" placeholder="Find a section, e.g. hotspot, video, FAQ" aria-label="Find a section"><small id="count"></small></div>
-  <div class="grid" id="cards"></div>
-</div></section>
-
-<section class="doc" id="product"><div class="wrap">
-  <h2>Product pages</h2>
-  <div class="two">
-    <div>
-      <p>The Product section is built from blocks. Drag them into any order on the right of the gallery.</p>
-      <div class="scroll"><table><thead><tr><th>Block</th><th>Notes</th></tr></thead><tbody id="blockRows"></tbody></table></div>
-    </div>
-    <div>
-      <h3>Gallery and layout</h3>
-      <p>Product section settings choose the desktop gallery layout, gallery width, image ratio and fit, full-screen zoom on click, a product info column that stays in view, and a sticky add to cart bar. On phones images always show as a swipe slider.</p>
-      <h3>Product templates</h3>
-      <p>Nappa includes ready-made templates with different galleries. Assign one to a product under Theme template on its admin page:</p>
-      <p><code>featured-grid</code> <code>gallery-medium</code> <code>gallery-small</code> <code>stacked</code> <code>thumbnails</code> <code>thumbnails-side</code> <code>thumbnails-side-right</code></p>
-      <div class="note"><code>product.quick-view</code> is what the quick view pop-up shows. Edit it to change quick view, but don't assign it to a product.</div>
-      <h3>Colour swatches</h3>
-      <p>Open a product, edit its Color option and choose a swatch colour or image for each value. You can also set them once in Settings → Metafields and metaobjects → Color. Without a swatch, the variant's image is used.</p>
-      <h3>Size guide</h3>
-      <p>Create a page with your size chart, then choose it under Size guide page in the Variant picker block. It opens in a pop-up beside the size option.</p>
-      <h3>Will it fit?</h3>
-      <p>Create a product metafield for capacity in litres and connect it to the block's Capacity setting with the dynamic source button. Products without a value don't show the block.</p>
-      <h3>Rating stars</h3>
-      <p>Stars read the standard <code>reviews.rating</code> and <code>reviews.rating_count</code> metafields that review apps such as Judge.me and Shopify Product Reviews fill in.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="doc" id="collections"><div class="wrap">
-  <h2>Collections and search</h2>
-  <div class="two">
-    <div>
-      <h3>Filters and sorting</h3>
-      <p>Filters come from the free Shopify Search &amp; Discovery app. Install it, choose your filters (availability, price, colour, product type and so on), and they appear on collection and search pages.</p>
-      <h3>Page navigation</h3>
-      <p>Theme settings → Pagination chooses page numbers, a Load more button or infinite scroll for collection, blog and search pages. Without JavaScript, every style falls back to page links.</p>
-      <h3>Promo cards</h3>
-      <p>Add a Promo card block to the Collection or Search section to place an image tile between products.</p>
-    </div>
-    <div>
-      <h3>Product tiles</h3>
-      <p>Theme settings → Product tiles sets the look of every product card: image ratio, second image on hover, up to five colour swatches with a +N link for more, a summary such as “8 colour options”, rating stars, quick add, quick view and sale badges.</p>
-      <h3>Predictive search</h3>
-      <p>Header settings → Show search suggestions shows products, collections, pages and articles as shoppers type.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="doc" id="cart"><div class="wrap">
-  <h2>Cart</h2>
-  <div class="two">
-    <p>Theme settings → Cart and money turns on the slide-out cart drawer, with an order note, shipping estimate, recommendations and a free shipping progress bar. Set the threshold to match your free shipping rate in Settings → Shipping and delivery: the bar doesn't read your shipping rates.</p>
-    <p>Add a Gift message block to the product page to let shoppers write a note, saved with the order. The cart page section takes app blocks for upsell and subscription apps.</p>
-  </div>
-</div></section>
-
-<section class="doc" id="setup"><div class="wrap">
-  <h2>Store setup</h2>
-  <div class="two">
-    <div>
-      <h3>Pages that come with templates</h3>
-      <p>Create a page and choose its template: <code>about-us</code>, <code>contact</code>, <code>faq</code>, <code>find-your-bag</code> (bag size finder), <code>policy</code>, <code>returns</code> or <code>shipping</code>.</p>
-      <h3>Newsletter signups</h3>
-      <p>Footer, Newsletter section and the Newsletter popup add shoppers to Customers with email marketing consent. The popup can open after a delay, after scrolling or when leaving the page, and can show a discount code after signup. Create the code in Discounts first.</p>
-    </div>
-    <div>
-      <h3>Pickup, delivery and gift cards</h3>
-      <p>Pickup availability appears on products when local pickup is on for a location in Settings → Shipping and delivery. The Delivery estimate block works out dates in the shopper's browser from the days you set. On gift card products, the Buy buttons block can show a recipient form.</p>
-      <h3>Markets</h3>
-      <p>Turn on country and language selectors in the header and footer. They list the countries in your Markets and languages you've published.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="doc" id="help"><div class="wrap">
-  <h2>Troubleshooting</h2>
-  <div id="faq"></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <p>Nappa 1.0.0 by dazzlersdezsigns. For help that isn't covered here, use the Support link on Nappa's page in the Shopify Theme Store.</p>
-</div></footer>
+<footer><div class="in">Nappa 1.0.0 by dazzlersdezsigns. For help that isn't covered here, use the Support link on Nappa's page in the Shopify Theme Store.</div></footer>
 
 <script>
 {
-const map=[
- ["Announcement bar","top-bar",4],["Header","header",5],["Slideshow","hero-slideshow",16,1],["Collection hover list","collection-list-hover",9],["Featured collection tabs","featured-collection-tabs",11],["Featured product","product-spotlight",12],["Scrolling text","scrolling-text",5],["Testimonials","testimonials",9],["Hanging showcase","hanging-showcase",12],["Shop the look","shop-the-look",11],["Countdown banner","countdown-banner",7,1],["Shoppable videos","shoppable-videos",9],["Before and after","image-comparison",7],["Blog posts","blog-posts",9],["Newsletter","mailing-list",7],["Footer","footer",8,1]];
-document.getElementById("map").insertAdjacentHTML("beforeend",map.map(([n,id,w,d])=>`<a href="#s-${id}" style="--w:${w}"${d?' class="dark"':''}>${n}</a>`).join(""));
+const more=[
+ ["Collection slider","A swipeable row of collection image cards."],
+ ["Comparison table","Products side by side, one column each, with up to six rows of details."],
+ ["Bag size finder","Shoppers tick what they carry and see which bag fits."],
+ ["Product suggestions card","A small card in the corner with the shopper's recently viewed products and favourites you choose."],
+ ["Brand story","A photo and text about your brand."],
+ ["Process timeline","Steps or milestones along a line, with or without images."],
+ ["Stats counter","Numbers that count up as they come into view."],
+ ["Team","Your people, with photos and roles."],
+ ["Icons with text","Short promises such as free delivery or easy returns."],
+ ["Image gallery with text","A grid of photos with text beside it."],
+ ["Logo list","Press or partner logos."],
+ ["Rich text","Headings, text and buttons."],
+ ["Freeform","Build your own layout from blocks: groups, headings, text, images, buttons, icons, dividers and spacers."],
+ ["Video","A YouTube or Vimeo link, or your own uploaded video."],
+ ["FAQ","Questions that open and close. Add one Question block each."],
+ ["Contact form","A form whose messages go to your store email."],
+ ["Announcement bar","Messages above the header, still or scrolling."],
+ ["Custom Liquid","Your own code, for advanced changes."]];
+document.getElementById("moreRows").innerHTML=more.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+
+const blocks=[
+ ["Subheading","Short text above the title, such as “Handmade in Porto”."],["Title","The product name."],
+ ["Description","The full description, or a short version with a set number of words."],
+ ["Price","Price, sale price and, if you like, how much shoppers save."],
+ ["Variant picker","Buttons, colour swatches or drop-downs for options, and a size guide link."],
+ ["Buy buttons","Quantity, Add to cart, fast checkout buttons (Shop Pay, PayPal) and the gift card recipient form."],
+ ["Rating stars","Stars from your reviews app."],["Trust badges","Three icons with short text, and payment icons."],
+ ["Delivery estimate","Expected delivery dates and an order-by countdown."],["Will it fit?","What fits inside the bag."],
+ ["Free shipping progress","How much more to spend for free shipping."],["Gift message","A note saved with the order."],
+ ["Pickup availability","Where shoppers can collect in person."],["Availability, Stock alert","In stock, low stock or “Only 3 left”."],
+ ["Vendor, SKU, Info row","Extra details as labelled rows."],["Collapsible tab","Care, materials or shipping info that opens on click."],
+ ["Complementary products","Products that go well together."],["Share","Share buttons."],["Text, Custom Liquid","Your own text or code."]];
+document.getElementById("blockRows").innerHTML=blocks.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 
 const settings=[
- ["Brand","Logo, logo for dark backgrounds, logo width, favicon and social media links used by the footer and Share block."],
- ["Palettes","Colour schemes. Every section has a Color scheme setting that picks one of these."],
- ["Type","Body, subheading, heading and accent fonts; accent word style; sizes, line height and letter spacing for paragraphs, subheadings, display text and headings 1–5; phone heading size."],
- ["Spacing and grid","Page width, side margin, space between items and section spacing."],
- ["Images","Image corner radius and zoom on hover."],
- ["Product tiles","Image ratio and fit, border, second image on hover, label above title, swatches, option summary, stars, quick add, quick view, badges and badge shape."],
+ ["Brand","Logo, light logo, logo width, favicon, social links."],
+ ["Palettes","The six colour schemes used by every section."],
+ ["Type","Fonts, uppercase headings, accent words, text and heading sizes, phone heading size."],
+ ["Spacing and grid","Page width, side margins, space between items and between sections."],
+ ["Images","Rounded corners and zoom on hover."],
+ ["Product tiles","How product cards look and which buttons and badges they show."],
  ["Pagination","Page numbers, Load more button or infinite scroll."],
- ["Cart and money","Cart drawer and what it shows, free shipping progress bar and threshold, currency codes."],
- ["Buttons and fields","Uppercase labels, button and field corner radius, button border."],
- ["Overlays and blur","Colour and opacity behind pop-ups, drawers, menus and search, and background blur."],
- ["Motion and access","Preloader, scroll animations and their style and speed, reduced motion for everyone, smooth scrolling, back to top button."]];
+ ["Cart and money","Cart drawer, free shipping bar, currency codes."],
+ ["Buttons and fields","Uppercase button labels, rounded corners, border thickness."],
+ ["Overlays and blur","Colour, see-through amount and blur behind pop-ups, drawers, menus and search."],
+ ["Motion and access","Loading screen, scroll animations, reduced motion for everyone, smooth scrolling, back to top button."]];
 document.getElementById("settingsRows").innerHTML=settings.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 
-const S=[
- ["Slideshow","hero-slideshow","Full-width slides with subheading, heading, text and buttons. Each slide has a tab label; autoplay pauses on hover and has a pause button.","Home"],
- ["Collection hover list","collection-list-hover","Collection names in large type; hovering one shows its images.","Home"],
- ["Collection slider","collection-slider","Collections as a swipeable row of image cards.","Home"],
- ["Featured collection tabs","featured-collection-tabs","Products from several collections, one tab each.","Products"],
- ["Featured product","product-spotlight","One product with the same blocks as the product page, so shoppers can buy from the home page. Takes apps.","Products"],
- ["Hanging showcase","hanging-showcase","Products hang from a rail and sway as the page scrolls. Choose a collection or add items one by one; set swing strength, slide speed and rail style. Still for shoppers who prefer reduced motion.","Products"],
- ["Shop the look","shop-the-look","A lifestyle image with product hotspots. Add a Product hotspot block per product and drag its position.","Products"],
- ["Shoppable videos","shoppable-videos","Short videos, each linked to a product shoppers can open and buy.","Products"],
- ["Comparison table","product-compare","Products side by side, one column each, with the rows you choose.","Products"],
- ["Bag size finder","carry-finder","Shoppers tick what they carry and see which bag fits. Add Item and Bag blocks.","Products"],
- ["Product suggestions card","product-nudge","A small card in the corner of the screen that suggests products: the shopper's recently viewed products and a collection of favourites you choose.","Products"],
- ["Scrolling text","scrolling-text","A moving line of short phrases, in either direction. Stops for reduced motion.","Story"],
- ["Testimonials","testimonials","Customer quotes with a photo, name and role or location. Use real reviews only.","Story"],
- ["Countdown banner","countdown-banner","A banner with a live countdown to the date and time you set, in your store's time zone. Choose what shows when it ends.","Marketing"],
- ["Before and after","image-comparison","Two images with a slider between them, such as new leather and aged patina.","Story"],
- ["Brand story","brand-story","Image and text for your story. Takes theme and app blocks.","Story"],
- ["Process timeline","process-timeline","Steps along a line, each with an image and text.","Story"],
- ["Stats counter","stats-counter","Numbers that count up as they come into view.","Story"],
- ["Team","team-grid","People with photos and roles.","Story"],
- ["Icons with text","icon-features","Icons with short text, such as delivery and returns promises.","Story"],
- ["Image gallery with text","image-gallery","A grid of images with text.","Story"],
- ["Logo list","logo-list","Press or partner logos.","Story"],
- ["Rich text","text-panel","Headings, text and buttons. Takes theme and app blocks.","Content"],
- ["Freeform","freeform","Build your own layout from theme blocks: groups, headings, text, images, buttons, icons, dividers and spacers.","Content"],
- ["Video","video-panel","A YouTube, Vimeo or uploaded video.","Content"],
- ["Blog posts","blog-posts","Recent articles from a blog.","Content"],
- ["FAQ","faq","Questions that open and close. Add one Question block each.","Content"],
- ["Contact form","contact-page","Contact form with optional topics. Messages go to your store email.","Content"],
- ["Custom Liquid","custom-liquid","Your own Liquid, HTML or app snippets.","Content"],
- ["Apps","app-area","A place for app blocks.","Content"],
- ["Newsletter","mailing-list","Email signup.","Marketing"],
- ["Newsletter popup","newsletter-popup","Signup pop-up or side drawer. Opens after a delay, a scroll depth or when leaving the page; set how often it shows again and on which pages.","Marketing"],
- ["Announcement bar","top-bar","Messages above the header, still or scrolling, with a separator icon.","Header and footer"],
- ["Header","header","Logo, menu, search, country and language selectors, sticky and transparent options. Add Mega menu blocks for columns, images and featured collections.","Header and footer"],
- ["Footer","footer","Menu, text, newsletter and social media blocks, plus payment icons and selectors.","Header and footer"]];
-const cards=document.getElementById("cards"),q=document.getElementById("q"),count=document.getElementById("count");
-cards.innerHTML=S.map(([n,id,d,g])=>`<article class="card" id="s-${id}"><h3>${n}</h3><p>${d}</p><span class="tag">${g}</span></article>`).join("");
-const all=[...cards.children];
-const filter=()=>{const v=q.value.trim().toLowerCase();let n=0;all.forEach(c=>{const hit=!v||c.textContent.toLowerCase().includes(v);c.hidden=!hit;if(hit)n++});count.textContent=v?`${n} of ${all.length} sections`:`${all.length} sections`};
-q.addEventListener("input",filter);filter();
-document.getElementById("map").addEventListener("click",()=>{q.value="";filter()});
+const faq=[
+ ["Products show “Sold out” in some countries","Shopify only sells to countries you ship to. Add shipping rates for those countries in Settings › Shipping and delivery, or for the right market in Settings › Markets."],
+ ["Colour swatches show as plain circles or photos","That colour has no swatch yet. Open the product, edit the Color option and choose a colour or image for each value."],
+ ["I don't see filters on collection pages","Install the free Search & Discovery app, add filters there, and check that Enable filtering is on in the Collection section."],
+ ["A section shows in the editor but not on my store","Sections with nothing to show stay hidden from shoppers, and the editor shows a note instead. Choose a collection, product or image to fill it."],
+ ["Rating stars don't appear","Install a reviews app, add the Rating stars block, and turn on Show rating stars in Theme settings › Product tiles."],
+ ["The mega menu doesn't open","The block's Menu item must match the menu title exactly, and the item needs sub-links in Content › Menus."],
+ ["The animations are too much","Theme settings › Motion and access: slow them, choose Fade in, or turn on Reduce motion for all visitors."],
+ ["The popup shows too often","Raise Show again after in the popup's settings. It never shows again to someone who subscribed."],
+ ["My logo is too small or too big","Change Logo width in Theme settings › Brand, and check the mobile preview too."]];
+document.getElementById("faq").innerHTML=faq.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("");
 
-const B=[
- ["Subheading","Short text above the title."],["Title","Product name."],["Description","Full or shortened to a number of words."],
- ["Price","Sale price, compare-at price and optional savings."],["Variant picker","Buttons, swatches or dropdowns; size guide pop-up."],
- ["Buy buttons","Quantity, add to cart, dynamic checkout buttons, gift card recipient form."],["Rating stars","From a review app."],
- ["Trust badges","Three icons with text and payment icons."],["Delivery estimate","Delivery dates and an order-by countdown for same-day dispatch."],
- ["Will it fit?","Shows what fits inside, from a capacity metafield."],["Free shipping progress","How much more to spend for free shipping."],
- ["Gift message","A note saved with the order."],["Pickup availability","Local pickup by location."],["Availability, Stock alert","In stock, low stock and “only N left”."],
- ["Vendor, SKU, Info row","Extra details as rows."],["Collapsible tab","Text, a page or the description in a tab that opens."],
- ["Complementary products","From Search & Discovery or hand-picked."],["Share","Share links."],["Text, Custom Liquid, apps","Your own content and app blocks."]];
-document.getElementById("blockRows").innerHTML=B.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
-
-const F=[
- ["Products show Sold out in some countries","Shopify only sells to countries you ship to. Add a shipping rate for those countries or markets in Settings → Shipping and delivery."],
- ["Colour swatches show as plain circles","The option has no swatch set. Open the product, edit the Color option and pick a colour or image for each value."],
- ["No filters on collection pages","Install the Shopify Search & Discovery app and add filters there."],
- ["A section shows nothing on the store","Sections with no content stay hidden on the store and show a note in the editor. Choose a collection, product or image to fill it."],
- ["Rating stars don't appear","Install a review app that fills the reviews.rating metafield, and turn on Show rating stars in Product tiles."],
- ["Animations feel too busy","Theme settings → Motion and access: slow them, switch to Fade in, or turn on Reduce motion for all visitors. Shoppers who ask their device for less motion get it automatically."],
- ["The newsletter popup appears too often","Raise Show again after in the popup's settings. It never shows again to someone who subscribed."]];
-document.getElementById("faq").innerHTML=F.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("");
+const q=document.getElementById("q"),none=document.getElementById("none");
+const items=[...document.querySelectorAll("article.g,.hero")];
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();let n=0;
+  items.forEach(a=>{const hit=!v||a.textContent.toLowerCase().includes(v);a.hidden=!hit;if(hit)n++});
+  document.querySelectorAll("section.chap").forEach(s=>{s.hidden=!!v&&![...s.querySelectorAll("article.g")].some(a=>!a.hidden)});
+  none.style.display=v&&!n?"block":"none";
+  if(v)document.querySelectorAll("#faq details").forEach(d=>{d.open=d.textContent.toLowerCase().includes(v)});
+});
 }
 </script>
 </body>
