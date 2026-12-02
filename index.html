@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nappa Theme Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Figtree:wght@400;600&display=swap">
+<style>
+/* VOICE everyday reference: calm, exact, written for a shop owner, not a developer
+   IDEA the care booklet that comes in a leather bag's box: stitched edge, plain steps
+   PICTURE a map of the demo home page, each section a band that links to its instructions
+   COLOUR Nappa's own: cream ground, espresso ink #332418, leather tan for links and marks
+   TYPE Montserrat 900 uppercase (the theme's heading face) + Figtree
+   LAYOUT laptop: intro and quick start left, home-page map right; phone: title, steps, map */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f3,#1d1510);--card:light-dark(#fffdfa,#271d16);--ink:light-dark(#332418,#f3e9df);--soft:light-dark(#6c5f53,#bfae9f);--line:light-dark(#e6dbd0,#3b2e24);--tan:light-dark(#9a5f2e,#e0a46d);--tan-bg:light-dark(#f4e6d8,#3a2a1d);--band:light-dark(#332418,#120c08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--tan);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--tan);outline-offset:2px}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:17px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--tan-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);color:#f3e9df}
+.bar .wrap{display:flex;gap:6px 18px;align-items:center;min-height:56px;overflow-x:auto}
+.bar b{font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;flex:none;margin-right:8px}
+.bar a{color:#f3e9df;text-decoration:none;font-size:14.5px;white-space:nowrap;flex:none;padding:16px 0}
+.bar a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,5vw,56px)}
+.lead{font-size:18.5px;color:var(--soft);margin-top:14px}
+.meta{font-size:14.5px;color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px Montserrat,sans-serif}
+.steps b{display:block}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:3px;outline:1px dashed var(--line);outline-offset:-7px;min-height:560px}
+.map p{font-size:14px;color:var(--soft);margin:2px 4px 8px}
+.map a{flex:var(--w) 1 0;min-height:26px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:5px;text-decoration:none;color:var(--ink);background:var(--tan-bg);font-size:14px;font-weight:600;transition:transform .15s}
+.map a:nth-child(odd){background:color-mix(in srgb,var(--tan-bg) 55%,var(--card))}
+.map a.dark{background:var(--band);color:#f3e9df}
+.map a:hover{transform:translateX(4px);outline:1px solid var(--tan)}
+section.doc{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px}
+.find input{font:16px Figtree,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:min(420px,100%)}
+.find small{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card p{font-size:15px;margin:0;color:var(--soft)}
+.card .tag{display:inline-block;font-size:12.5px;color:var(--tan);margin-top:6px}
+.card:target{outline:2px solid var(--tan)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{border-left:3px solid var(--tan);background:var(--tan-bg);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+footer{background:var(--band);color:#f3e9df;padding-block:28px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.map{min-height:420px}.two{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.map a{transition:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Documentation"><div class="wrap">
+  <b>NAPPA</b>
+  <a href="#start">Getting started</a><a href="#settings">Theme settings</a><a href="#sections">Sections</a><a href="#product">Product pages</a><a href="#collections">Collections and search</a><a href="#cart">Cart</a><a href="#setup">Store setup</a><a href="#help">Troubleshooting</a>
+</div></nav>
+
+<main>
+<div class="wrap top" id="start">
+  <div>
+    <h1>Nappa theme documentation</h1>
+    <p class="lead">Nappa is a Shopify theme for bag, luggage and leather goods brands. This guide covers every setting, section and block, and the store setup that makes them work.</p>
+    <p class="meta">Version 1.0.0 · made by dazzlersdezsigns · for Online Store 2.0</p>
+    <ol class="steps">
+      <li><span><b>Add the theme</b>In Shopify admin go to Online Store → Themes, add Nappa, then choose Customize. Publish it when you're ready.</span></li>
+      <li><span><b>Set your brand</b>Theme settings → Brand: logo, a light logo for dark backgrounds, favicon and social links.</span></li>
+      <li><span><b>Choose colours and fonts</b>Theme settings → Palettes holds the colour schemes every section uses. Type sets the four fonts and heading sizes.</span></li>
+      <li><span><b>Build your menus</b>Content → Menus. Point the header at your main menu, then add Mega menu blocks to the header for items with sub-links.</span></li>
+      <li><span><b>Fill the home page</b>Replace the demo images and text section by section. The map shows what each section on the demo home page is called.</span></li>
+    </ol>
+  </div>
+  <div class="map" id="map" aria-label="Map of the demo home page"><p>The demo home page, top to bottom. Select a section to see how to set it up.</p></div>
+</div>
+
+<section class="doc" id="settings"><div class="wrap">
+  <h2>Theme settings</h2>
+  <p>Open the theme editor and select the gear icon. These settings apply to the whole store.</p>
+  <div class="scroll"><table><thead><tr><th>Group</th><th>What it controls</th></tr></thead><tbody id="settingsRows"></tbody></table></div>
+</div></section>
+
+<section class="doc" id="sections"><div class="wrap">
+  <h2>Sections</h2>
+  <p>Add sections with Add section in the theme editor. Most take blocks, and those that say so also take app blocks.</p>
+  <div class="find"><input id="q" type="search" placeholder="Find a section, e.g. hotspot, video, FAQ" aria-label="Find a section"><small id="count"></small></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="doc" id="product"><div class="wrap">
+  <h2>Product pages</h2>
+  <div class="two">
+    <div>
+      <p>The Product section is built from blocks. Drag them into any order on the right of the gallery.</p>
+      <div class="scroll"><table><thead><tr><th>Block</th><th>Notes</th></tr></thead><tbody id="blockRows"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Gallery and layout</h3>
+      <p>Product section settings choose the desktop gallery layout, gallery width, image ratio and fit, full-screen zoom on click, a product info column that stays in view, and a sticky add to cart bar. On phones images always show as a swipe slider.</p>
+      <h3>Product templates</h3>
+      <p>Nappa includes ready-made templates with different galleries. Assign one to a product under Theme template on its admin page:</p>
+      <p><code>featured-grid</code> <code>gallery-medium</code> <code>gallery-small</code> <code>stacked</code> <code>thumbnails</code> <code>thumbnails-side</code> <code>thumbnails-side-right</code></p>
+      <div class="note"><code>product.quick-view</code> is what the quick view pop-up shows. Edit it to change quick view, but don't assign it to a product.</div>
+      <h3>Colour swatches</h3>
+      <p>Open a product, edit its Color option and choose a swatch colour or image for each value. You can also set them once in Settings → Metafields and metaobjects → Color. Without a swatch, the variant's image is used.</p>
+      <h3>Size guide</h3>
+      <p>Create a page with your size chart, then choose it under Size guide page in the Variant picker block. It opens in a pop-up beside the size option.</p>
+      <h3>Will it fit?</h3>
+      <p>Create a product metafield for capacity in litres and connect it to the block's Capacity setting with the dynamic source button. Products without a value don't show the block.</p>
+      <h3>Rating stars</h3>
+      <p>Stars read the standard <code>reviews.rating</code> and <code>reviews.rating_count</code> metafields that review apps such as Judge.me and Shopify Product Reviews fill in.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="doc" id="collections"><div class="wrap">
+  <h2>Collections and search</h2>
+  <div class="two">
+    <div>
+      <h3>Filters and sorting</h3>
+      <p>Filters come from the free Shopify Search &amp; Discovery app. Install it, choose your filters (availability, price, colour, product type and so on), and they appear on collection and search pages.</p>
+      <h3>Page navigation</h3>
+      <p>Theme settings → Pagination chooses page numbers, a Load more button or infinite scroll for collection, blog and search pages. Without JavaScript, every style falls back to page links.</p>
+      <h3>Promo cards</h3>
+      <p>Add a Promo card block to the Collection or Search section to place an image tile between products.</p>
+    </div>
+    <div>
+      <h3>Product tiles</h3>
+      <p>Theme settings → Product tiles sets the look of every product card: image ratio, second image on hover, up to five colour swatches with a +N link for more, a summary such as “8 colour options”, rating stars, quick add, quick view and sale badges.</p>
+      <h3>Predictive search</h3>
+      <p>Header settings → Show search suggestions shows products, collections, pages and articles as shoppers type.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="doc" id="cart"><div class="wrap">
+  <h2>Cart</h2>
+  <div class="two">
+    <p>Theme settings → Cart and money turns on the slide-out cart drawer, with an order note, shipping estimate, recommendations and a free shipping progress bar. Set the threshold to match your free shipping rate in Settings → Shipping and delivery: the bar doesn't read your shipping rates.</p>
+    <p>Add a Gift message block to the product page to let shoppers write a note, saved with the order. The cart page section takes app blocks for upsell and subscription apps.</p>
+  </div>
+</div></section>
+
+<section class="doc" id="setup"><div class="wrap">
+  <h2>Store setup</h2>
+  <div class="two">
+    <div>
+      <h3>Pages that come with templates</h3>
+      <p>Create a page and choose its template: <code>about-us</code>, <code>contact</code>, <code>faq</code>, <code>find-your-bag</code> (bag size finder), <code>policy</code>, <code>returns</code> or <code>shipping</code>.</p>
+      <h3>Newsletter signups</h3>
+      <p>Footer, Newsletter section and the Newsletter popup add shoppers to Customers with email marketing consent. The popup can open after a delay, after scrolling or when leaving the page, and can show a discount code after signup. Create the code in Discounts first.</p>
+    </div>
+    <div>
+      <h3>Pickup, delivery and gift cards</h3>
+      <p>Pickup availability appears on products when local pickup is on for a location in Settings → Shipping and delivery. The Delivery estimate block works out dates in the shopper's browser from the days you set. On gift card products, the Buy buttons block can show a recipient form.</p>
+      <h3>Markets</h3>
+      <p>Turn on country and language selectors in the header and footer. They list the countries in your Markets and languages you've published.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="doc" id="help"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <div id="faq"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Nappa 1.0.0 by dazzlersdezsigns. For help that isn't covered here, use the Support link on Nappa's page in the Shopify Theme Store.</p>
+</div></footer>
+
+<script>
+{
+const map=[
+ ["Announcement bar","top-bar",4],["Header","header",5],["Slideshow","hero-slideshow",16,1],["Collection hover list","collection-list-hover",9],["Featured collection tabs","featured-collection-tabs",11],["Featured product","product-spotlight",12],["Scrolling text","scrolling-text",5],["Testimonials","testimonials",9],["Hanging showcase","hanging-showcase",12],["Shop the look","shop-the-look",11],["Countdown banner","countdown-banner",7,1],["Shoppable videos","shoppable-videos",9],["Before and after","image-comparison",7],["Blog posts","blog-posts",9],["Newsletter","mailing-list",7],["Footer","footer",8,1]];
+document.getElementById("map").insertAdjacentHTML("beforeend",map.map(([n,id,w,d])=>`<a href="#s-${id}" style="--w:${w}"${d?' class="dark"':''}>${n}</a>`).join(""));
+
+const settings=[
+ ["Brand","Logo, logo for dark backgrounds, logo width, favicon and social media links used by the footer and Share block."],
+ ["Palettes","Colour schemes. Every section has a Color scheme setting that picks one of these."],
+ ["Type","Body, subheading, heading and accent fonts; accent word style; sizes, line height and letter spacing for paragraphs, subheadings, display text and headings 1–5; phone heading size."],
+ ["Spacing and grid","Page width, side margin, space between items and section spacing."],
+ ["Images","Image corner radius and zoom on hover."],
+ ["Product tiles","Image ratio and fit, border, second image on hover, label above title, swatches, option summary, stars, quick add, quick view, badges and badge shape."],
+ ["Pagination","Page numbers, Load more button or infinite scroll."],
+ ["Cart and money","Cart drawer and what it shows, free shipping progress bar and threshold, currency codes."],
+ ["Buttons and fields","Uppercase labels, button and field corner radius, button border."],
+ ["Overlays and blur","Colour and opacity behind pop-ups, drawers, menus and search, and background blur."],
+ ["Motion and access","Preloader, scroll animations and their style and speed, reduced motion for everyone, smooth scrolling, back to top button."]];
+document.getElementById("settingsRows").innerHTML=settings.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+
+const S=[
+ ["Slideshow","hero-slideshow","Full-width slides with subheading, heading, text and buttons. Each slide has a tab label; autoplay pauses on hover and has a pause button.","Home"],
+ ["Collection hover list","collection-list-hover","Collection names in large type; hovering one shows its images.","Home"],
+ ["Collection slider","collection-slider","Collections as a swipeable row of image cards.","Home"],
+ ["Featured collection tabs","featured-collection-tabs","Products from several collections, one tab each.","Products"],
+ ["Featured product","product-spotlight","One product with the same blocks as the product page, so shoppers can buy from the home page. Takes apps.","Products"],
+ ["Hanging showcase","hanging-showcase","Products hang from a rail and sway as the page scrolls. Choose a collection or add items one by one; set swing strength, slide speed and rail style. Still for shoppers who prefer reduced motion.","Products"],
+ ["Shop the look","shop-the-look","A lifestyle image with product hotspots. Add a Product hotspot block per product and drag its position.","Products"],
+ ["Shoppable videos","shoppable-videos","Short videos, each linked to a product shoppers can open and buy.","Products"],
+ ["Comparison table","product-compare","Products side by side, one column each, with the rows you choose.","Products"],
+ ["Bag size finder","carry-finder","Shoppers tick what they carry and see which bag fits. Add Item and Bag blocks.","Products"],
+ ["Product suggestions card","product-nudge","A small card in the corner of the screen that suggests products: the shopper's recently viewed products and a collection of favourites you choose.","Products"],
+ ["Scrolling text","scrolling-text","A moving line of short phrases, in either direction. Stops for reduced motion.","Story"],
+ ["Testimonials","testimonials","Customer quotes with a photo, name and role or location. Use real reviews only.","Story"],
+ ["Countdown banner","countdown-banner","A banner with a live countdown to the date and time you set, in your store's time zone. Choose what shows when it ends.","Marketing"],
+ ["Before and after","image-comparison","Two images with a slider between them, such as new leather and aged patina.","Story"],
+ ["Brand story","brand-story","Image and text for your story. Takes theme and app blocks.","Story"],
+ ["Process timeline","process-timeline","Steps along a line, each with an image and text.","Story"],
+ ["Stats counter","stats-counter","Numbers that count up as they come into view.","Story"],
+ ["Team","team-grid","People with photos and roles.","Story"],
+ ["Icons with text","icon-features","Icons with short text, such as delivery and returns promises.","Story"],
+ ["Image gallery with text","image-gallery","A grid of images with text.","Story"],
+ ["Logo list","logo-list","Press or partner logos.","Story"],
+ ["Rich text","text-panel","Headings, text and buttons. Takes theme and app blocks.","Content"],
+ ["Freeform","freeform","Build your own layout from theme blocks: groups, headings, text, images, buttons, icons, dividers and spacers.","Content"],
+ ["Video","video-panel","A YouTube, Vimeo or uploaded video.","Content"],
+ ["Blog posts","blog-posts","Recent articles from a blog.","Content"],
+ ["FAQ","faq","Questions that open and close. Add one Question block each.","Content"],
+ ["Contact form","contact-page","Contact form with optional topics. Messages go to your store email.","Content"],
+ ["Custom Liquid","custom-liquid","Your own Liquid, HTML or app snippets.","Content"],
+ ["Apps","app-area","A place for app blocks.","Content"],
+ ["Newsletter","mailing-list","Email signup.","Marketing"],
+ ["Newsletter popup","newsletter-popup","Signup pop-up or side drawer. Opens after a delay, a scroll depth or when leaving the page; set how often it shows again and on which pages.","Marketing"],
+ ["Announcement bar","top-bar","Messages above the header, still or scrolling, with a separator icon.","Header and footer"],
+ ["Header","header","Logo, menu, search, country and language selectors, sticky and transparent options. Add Mega menu blocks for columns, images and featured collections.","Header and footer"],
+ ["Footer","footer","Menu, text, newsletter and social media blocks, plus payment icons and selectors.","Header and footer"]];
+const cards=document.getElementById("cards"),q=document.getElementById("q"),count=document.getElementById("count");
+cards.innerHTML=S.map(([n,id,d,g])=>`<article class="card" id="s-${id}"><h3>${n}</h3><p>${d}</p><span class="tag">${g}</span></article>`).join("");
+const all=[...cards.children];
+const filter=()=>{const v=q.value.trim().toLowerCase();let n=0;all.forEach(c=>{const hit=!v||c.textContent.toLowerCase().includes(v);c.hidden=!hit;if(hit)n++});count.textContent=v?`${n} of ${all.length} sections`:`${all.length} sections`};
+q.addEventListener("input",filter);filter();
+document.getElementById("map").addEventListener("click",()=>{q.value="";filter()});
+
+const B=[
+ ["Subheading","Short text above the title."],["Title","Product name."],["Description","Full or shortened to a number of words."],
+ ["Price","Sale price, compare-at price and optional savings."],["Variant picker","Buttons, swatches or dropdowns; size guide pop-up."],
+ ["Buy buttons","Quantity, add to cart, dynamic checkout buttons, gift card recipient form."],["Rating stars","From a review app."],
+ ["Trust badges","Three icons with text and payment icons."],["Delivery estimate","Delivery dates and an order-by countdown for same-day dispatch."],
+ ["Will it fit?","Shows what fits inside, from a capacity metafield."],["Free shipping progress","How much more to spend for free shipping."],
+ ["Gift message","A note saved with the order."],["Pickup availability","Local pickup by location."],["Availability, Stock alert","In stock, low stock and “only N left”."],
+ ["Vendor, SKU, Info row","Extra details as rows."],["Collapsible tab","Text, a page or the description in a tab that opens."],
+ ["Complementary products","From Search & Discovery or hand-picked."],["Share","Share links."],["Text, Custom Liquid, apps","Your own content and app blocks."]];
+document.getElementById("blockRows").innerHTML=B.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+
+const F=[
+ ["Products show Sold out in some countries","Shopify only sells to countries you ship to. Add a shipping rate for those countries or markets in Settings → Shipping and delivery."],
+ ["Colour swatches show as plain circles","The option has no swatch set. Open the product, edit the Color option and pick a colour or image for each value."],
+ ["No filters on collection pages","Install the Shopify Search & Discovery app and add filters there."],
+ ["A section shows nothing on the store","Sections with no content stay hidden on the store and show a note in the editor. Choose a collection, product or image to fill it."],
+ ["Rating stars don't appear","Install a review app that fills the reviews.rating metafield, and turn on Show rating stars in Product tiles."],
+ ["Animations feel too busy","Theme settings → Motion and access: slow them, switch to Fade in, or turn on Reduce motion for all visitors. Shoppers who ask their device for less motion get it automatically."],
+ ["The newsletter popup appears too often","Raise Show again after in the popup's settings. It never shows again to someone who subscribed."]];
+document.getElementById("faq").innerHTML=F.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
