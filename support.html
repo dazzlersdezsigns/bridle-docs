@@ -93,15 +93,19 @@ footer a{color:#f0b98a}
 <div class="wrap grid">
   <section class="card" aria-labelledby="f">
     <h2 id="f">Send a support request</h2>
-    <form id="form" novalidate>
+    <form id="form" action="https://formsubmit.co/dazzlersdezsigns@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" id="subject" value="Nappa support request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://dazzlersdezsigns.github.io/nappa-docs/support.html?sent=1">
+      <input type="hidden" name="_autoresponse" value="Thanks for contacting Nappa support. We have your request and will reply to this email within 2 business days. If anything changes in the meantime, reply to this email with the details.">
       <div class="pair">
-        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="msg">Enter your name.</p></div>
+        <div class="field"><label for="name">Your name</label><input id="name" name="Name" autocomplete="name" required><p class="msg">Enter your name.</p></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="msg">Enter an email address we can reply to, like name@example.com.</p></div>
       </div>
       <div class="pair">
-        <div class="field"><label for="store">Store address</label><input id="store" name="store" placeholder="yourstore.myshopify.com" required><p class="msg">Enter your store address.</p></div>
+        <div class="field"><label for="store">Store address</label><input id="store" name="Store" placeholder="yourstore.myshopify.com" required><p class="msg">Enter your store address.</p></div>
         <div class="field"><label for="topic">Topic</label>
-          <select id="topic" name="topic" required>
+          <select id="topic" name="Topic" required>
             <option value="">Choose a topic</option>
             <option>Setting up a section or setting</option>
             <option>Something looks broken</option>
@@ -111,12 +115,12 @@ footer a{color:#f0b98a}
           </select><p class="msg">Choose a topic.</p></div>
       </div>
       <div class="pair">
-        <div class="field"><label for="version">Nappa version <small>(optional)</small></label><input id="version" name="version" placeholder="1.0.0"><p class="hint">Under the theme's name in Online Store › Themes.</p></div>
-        <div class="field"><label for="page">Page with the problem <small>(optional)</small></label><input id="page" name="page" type="url" placeholder="https://yourstore.com/products/..."><p class="msg">Enter a full link starting with https://</p></div>
+        <div class="field"><label for="version">Nappa version <small>(optional)</small></label><input id="version" name="Nappa version" placeholder="1.0.0"><p class="hint">Under the theme's name in Online Store › Themes.</p></div>
+        <div class="field"><label for="page">Page with the problem <small>(optional)</small></label><input id="page" name="Page" type="url" placeholder="https://yourstore.com/products/..."><p class="msg">Enter a full link starting with https://</p></div>
       </div>
-      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" required placeholder="What you were trying to do, what you expected, and what happened instead."></textarea><p class="msg">Tell us a little about the problem (at least 20 characters).</p></div>
-      <div class="field"><label for="shot">Screenshot link <small>(optional)</small></label><input id="shot" name="screenshot" type="url" placeholder="Link to an image on Google Drive, Dropbox or similar"><p class="msg">Enter a full link starting with https://</p></div>
-      <div class="field"><label for="pw">Store password <small>(optional, only if your store isn't open yet)</small></label><input id="pw" name="store_password" autocomplete="off"><p class="hint">This is the storefront password. Never send your Shopify admin password.</p></div>
+      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="Message" required placeholder="What you were trying to do, what you expected, and what happened instead."></textarea><p class="msg">Tell us a little about the problem (at least 20 characters).</p></div>
+      <div class="field"><label for="shot">Screenshot <small>(optional)</small></label><input id="shot" name="attachment" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="msg">Choose a PNG, JPG, WebP or GIF image under 5 MB.</p></div>
+      <div class="field"><label for="pw">Store password <small>(optional, only if your store isn't open yet)</small></label><input id="pw" name="Store password" autocomplete="off"><p class="hint">This is the storefront password. Never send your Shopify admin password.</p></div>
       <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label class="consent"><input type="checkbox" id="ok" required> I agree that Nappa support may use these details to answer my request.</label><p class="msg">Please tick the box so we can reply.</p></div>
       <button type="submit" id="send">Send request</button>
@@ -167,7 +171,6 @@ footer a{color:#f0b98a}
 
 <script>
 {
-const ENDPOINT="https://formsubmit.co/ajax/dazzlersdezsigns@gmail.com";
 const form=document.getElementById("form"),send=document.getElementById("send"),status=document.getElementById("status");
 const val=id=>document.getElementById(id).value.trim();
 const isUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}};
@@ -178,41 +181,26 @@ const rules={
   topic:()=>val("topic")!=="",
   page:()=>!val("page")||isUrl(val("page")),
   message:()=>val("message").length>=20,
-  shot:()=>!val("shot")||isUrl(val("shot")),
+  shot:()=>{const f=document.getElementById("shot").files[0];return !f||(/^image\/(png|jpeg|webp|gif)$/.test(f.type)&&f.size<=5*1024*1024)},
   ok:()=>document.getElementById("ok").checked
 };
 const check=id=>{const good=rules[id]();document.getElementById(id).closest(".field").classList.toggle("bad",!good);document.getElementById(id).setAttribute("aria-invalid",String(!good));return good};
 Object.keys(rules).forEach(id=>{const el=document.getElementById(id);el.addEventListener("blur",()=>{if(el.value||el.type==="checkbox")check(id)});el.addEventListener("input",()=>{if(el.closest(".field").classList.contains("bad"))check(id)})});
 
-form.addEventListener("submit",async e=>{
-  e.preventDefault();
+form.addEventListener("submit",e=>{
   status.className="status";status.textContent="";
   const bad=Object.keys(rules).filter(id=>!check(id));
-  if(bad.length){document.getElementById(bad[0]).focus();return}
-  if(val("hp"))return;
+  if(bad.length||val("hp")){e.preventDefault();if(bad.length)document.getElementById(bad[0]).focus();return}
+  document.getElementById("subject").value=`Nappa support: ${val("topic")} (${val("store")})`;
   send.disabled=true;send.textContent="Sending…";
-  const data={
-    _subject:`Nappa support: ${val("topic")} (${val("store")})`,
-    _replyto:val("email"),_template:"table",_captcha:"false",
-    _autoresponse:"Thanks for contacting Nappa support. We have your request and will reply to this email within 2 business days. If anything changes in the meantime, reply to this email with the details.",
-    Name:val("name"),email:val("email"),Store:val("store"),Topic:val("topic"),
-    "Nappa version":val("version")||"not given",Page:val("page")||"not given",
-    Message:val("message"),Screenshot:val("shot")||"not given",
-    "Store password":val("pw")||"not given"
-  };
-  try{
-    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.statusText);
-    form.reset();
-    status.className="status ok";
-    status.innerHTML="<strong>Thanks, your request is on its way.</strong> We'll reply to the email you gave within 2 business days.";
-    status.focus?.();
-  }catch(err){
-    status.className="status err";
-    status.textContent="Sorry, your request couldn't be sent. Please email dazzlersdezsigns@gmail.com instead, or try again in a few minutes.";
-  }finally{send.disabled=false;send.textContent="Send request"}
 });
+window.addEventListener("pageshow",()=>{send.disabled=false;send.textContent="Send request"});
+if(new URLSearchParams(location.search).has("sent")){
+  status.className="status ok";
+  status.innerHTML="<strong>Thanks, your request is on its way.</strong> We'll reply to the email you gave within 2 business days, and a confirmation is on its way to your inbox.";
+  history.replaceState(null,"",location.pathname+"#form");
+  document.getElementById("form").scrollIntoView({block:"start"});
+}
 }
 </script>
 </body>
