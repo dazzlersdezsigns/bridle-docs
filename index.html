@@ -256,7 +256,7 @@ footer .in{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw)}
     <figure><img src="img/collection-hover-list.jpg" width="960" height="574" loading="lazy" alt="Collection names in large letters, with photos beside the highlighted name"><figcaption>Big collection names; pointing at one shows its photos.</figcaption></figure>
     <ol class="steps">
       <li>Add a <b class="ui">Collection</b> block for each collection to list.</li>
-      <li>Choose the <b class="ui">Collection</b>. The title and image come from it; fill <b class="ui">Title</b> or <b class="ui">Image</b> only to change them.</li>
+      <li>Choose the <b class="ui">Collection</b>. The title and image come from it; fill <b class="ui">Heading</b> or <b class="ui">Image</b> only to change them.</li>
       <li>Add a <b class="ui">Second image</b> to show two photos when the name is highlighted.</li>
       <li>Turn on <b class="ui">Show product count</b> in the section to show the small number beside each name.</li>
     </ol>
@@ -348,12 +348,12 @@ footer .in{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw)}
   </article>
 
   <article class="g" id="g-collection-slider">
-    <h3>Collection slider</h3>
+    <h3>Collection carousel</h3>
     <figure><img src="img/collection-slider.jpg" width="960" height="334" loading="lazy" alt="Heading Find your everyday companion above a row of five photo cards, each named after a bag style"><figcaption>One card per collection; shoppers swipe or use the arrows.</figcaption></figure>
     <p>A swipeable row of image cards, one per collection. On the demo it's headed "Find your everyday companion" and shows six bag styles. Pointing at a card draws a thin frame inside its edges and darkens the photo slightly, the same as the promo cards on collection pages.</p>
     <ol class="steps">
       <li>Add a <b class="ui">Collection</b> block for each card and choose the collection.</li>
-      <li>Optionally give the card its own <b class="ui">Title</b> and <b class="ui">Image</b>. If you leave them empty, the collection's own title and image are used.</li>
+      <li>Optionally give the card its own <b class="ui">Heading</b> and <b class="ui">Image</b>. If you leave them empty, the collection's own title and image are used.</li>
       <li>Set how many cards fit across with <b class="ui">Columns on desktop</b>, and their shape with <b class="ui">Image ratio</b>.</li>
       <li>If the card titles are hard to read on your photos, raise <b class="ui">Image overlay opacity</b> or change the <b class="ui">Card text color scheme</b>.</li>
     </ol>
@@ -460,11 +460,11 @@ footer .in{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw)}
   </article>
 
   <article class="g" id="g-fit">
-    <h3>Show what fits in a bag (“Will it fit?”)</h3>
+    <h3>Show what fits in a bag (Fit checker)</h3>
     <ol class="steps">
       <li>Go to <b class="ui">Settings › Custom data › Products</b> and add a definition called “Capacity” with the type <b class="ui">Decimal</b>.</li>
       <li>On each bag in <b class="ui">Products</b>, fill in its capacity in litres, for example <code>18</code>.</li>
-      <li>In the theme editor, add the <b class="ui">Will it fit?</b> block to the product page. Beside <b class="ui">Capacity in litres</b>, select the dynamic source icon and choose your Capacity metafield.</li>
+      <li>In the theme editor, add the <b class="ui">Fit checker</b> block to the product page. Beside <b class="ui">Capacity in liters</b>, select the dynamic source icon and choose your Capacity metafield.</li>
       <li>In <b class="ui">Items</b>, list things shoppers carry, one per line as <code>name | litres</code>, for example <code>13-inch laptop | 4</code>.</li>
     </ol>
     <div class="tip"><strong>Good to know:</strong> products without a capacity don't show the block.</div>
@@ -641,7 +641,7 @@ const blocks=[
  ["Variant picker","Buttons, colour swatches or drop-downs for options, and a size guide link."],
  ["Buy buttons","Quantity, Add to cart, fast checkout buttons (Shop Pay, PayPal) and the gift card recipient form."],
  ["Rating stars","Stars from your reviews app."],["Trust badges","Three icons with short text, and payment icons."],
- ["Delivery estimate","Expected delivery dates and an order-by countdown."],["Will it fit?","What fits inside the bag."],
+ ["Delivery estimate","Expected delivery dates and an order-by countdown."],["Fit checker","What fits inside the bag."],
  ["Free shipping progress","How much more to spend for free shipping."],["Gift message","A note saved with the order."],
  ["Pickup availability","Where shoppers can collect in person."],["Availability, Stock alert","In stock, low stock or “Only 3 left”."],
  ["Vendor, SKU, Info row","Extra details as labelled rows."],["Collapsible tab","Care, materials or shipping info that opens on click."],
