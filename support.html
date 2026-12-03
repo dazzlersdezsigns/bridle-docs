@@ -194,7 +194,8 @@ form.addEventListener("submit",async e=>{
   const data={
     _subject:`Nappa support: ${val("topic")} (${val("store")})`,
     _replyto:val("email"),_template:"table",_captcha:"false",
-    Name:val("name"),Email:val("email"),Store:val("store"),Topic:val("topic"),
+    _autoresponse:"Thanks for contacting Nappa support. We have your request and will reply to this email within 2 business days. If anything changes in the meantime, reply to this email with the details.",
+    Name:val("name"),email:val("email"),Store:val("store"),Topic:val("topic"),
     "Nappa version":val("version")||"not given",Page:val("page")||"not given",
     Message:val("message"),Screenshot:val("shot")||"not given",
     "Store password":val("pw")||"not given"
